@@ -4,547 +4,728 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ICT Fix Trader - Premium Network v10.5</title>
+    <title>ICT Fix Trader - Premium Unified Master Station v11.0</title>
+    <!-- Tailwind Engine -->
     <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Library -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <style>
         body {
-            background: linear-gradient(135deg, #090d16, #111827, #0f172a);
+            background: linear-gradient(135deg, #020617, #0b1329, #1e1b4b, #030712);
+            background-size: 400% 400%;
+            animation: backgroundGradientShift 25s ease infinite;
             min-height: 100vh;
-            color: #f1f5f9;
+            color: #f8fafc;
             font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
             overflow-x: hidden;
         }
 
+        @keyframes backgroundGradientShift {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        ::-webkit-scrollbar {
+            width: 5px;
+            height: 5px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(15, 23, 42, 0.6);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: rgba(99, 102, 241, 0.3);
+            border-radius: 999px;
+        }
+
         .glass-panel {
-            background: rgba(255, 255, 255, 0.02);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
+            background: rgba(15, 23, 42, 0.45);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
             border: 1px solid rgba(255, 255, 255, 0.07);
-            border-radius: 1.25rem;
+            border-radius: 1.5rem;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+        }
+
+        .glass-card-interactive {
+            background: rgba(255, 255, 255, 0.01);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .glass-card-interactive:hover {
+            background: rgba(255, 255, 255, 0.03);
+            border-color: rgba(99, 102, 241, 0.25);
+            transform: translateY(-2px);
         }
 
         .glass-nav {
-            background: rgba(15, 23, 42, 0.6);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            background: rgba(7, 11, 23, 0.85);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
         }
 
-        .roulette-container {
-            position: relative;
-            width: 200px;
-            height: 200px;
+        .compass-wheel-container {
+            width: 220px;
+            height: 220px;
             margin: 0 auto;
+            position: relative;
         }
 
-        .compass-wheel {
+        .compass-wheel-core {
             width: 100%;
             height: 100%;
             border-radius: 50%;
-            border: 6px solid #1e293b;
+            border: 8px solid #111827;
             background: conic-gradient(#ef4444 0deg 90deg,
                     #3b82f6 90deg 180deg,
                     #10b981 180deg 270deg,
                     #f59e0b 270deg 360deg);
             position: relative;
-            transition: transform 4s cubic-bezier(0.1, 0.8, 0.1, 1);
+            box-shadow: inset 0 0 25px rgba(0, 0, 0, 0.8), 0 10px 30px rgba(0, 0, 0, 0.5);
         }
 
-        .compass-needle {
+        .compass-needle-element {
             position: absolute;
             top: 50%;
             left: 50%;
-            width: 6px;
-            height: 90px;
-            background: #ffffff;
-            clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
-            transform-origin: 50% 100%;
-            transform: translate(-50%, -100%) rotate(0deg);
-            transition: transform 4s cubic-bezier(0.1, 0.8, 0.1, 1);
-            z-index: 10;
+            width: 8px;
+            height: 105px;
+            background: linear-gradient(to top, #ffffff 50%, #f43f5e 50%);
+            clip-path: polygon(50% 0%, 100% 20%, 70% 100%, 30% 100%, 0% 20%);
+            transform-origin: 50% 85px;
+            transform: translate(-50%, -85px) rotate(0deg);
+            transition: transform 5s cubic-bezier(0.15, 0.85, 0.3, 1);
+            z-index: 20;
+            filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.4));
         }
 
-        .compass-center {
+        .compass-center-pivot {
             position: absolute;
             top: 50%;
             left: 50%;
-            width: 16px;
-            height: 16px;
+            width: 18px;
+            height: 18px;
             background: #ffffff;
-            border: 3px solid #1e293b;
+            border: 4px solid #1f2937;
             border-radius: 50%;
             transform: translate(-50%, -50%);
-            z-index: 20;
+            z-index: 30;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
         }
 
-        .wheel-label {
-            position: absolute;
-            font-weight: 900;
-            font-size: 14px;
-            color: white;
-            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.8);
+        .sms-alert-node {
+            background: linear-gradient(90deg, rgba(56, 189, 248, 0.15), rgba(30, 41, 59, 0.1));
+            border-left: 4px solid #38bdf8;
+            animation: slideInNode 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
         }
 
-        .sms-item {
-            background: linear-gradient(90deg, rgba(56, 189, 248, 0.12), rgba(56, 189, 248, 0.01));
-            border-left: 3px solid #38bdf8;
-            animation: fadeIn 0.4s ease;
-        }
-
-        @keyframes fadeIn {
+        @keyframes slideInNode {
             from {
                 opacity: 0;
-                transform: translateY(5px);
+                transform: translateX(-15px);
             }
 
             to {
                 opacity: 1;
-                transform: translateY(0);
+                transform: translateX(0);
             }
+        }
+
+        .glow-green {
+            box-shadow: 0 0 15px rgba(16, 185, 129, 0.2);
+        }
+
+        .glow-indigo {
+            box-shadow: 0 0 20px rgba(99, 102, 241, 0.25);
         }
     </style>
 </head>
 
-<body class="pb-24 pt-4 px-3 md:px-6">
+<body class="pb-28 pt-4 px-2 md:px-6">
 
+    <!-- ================= PROTOCOL CENTRAL OAUTH SCREEN ================= -->
     <div id="login-screen-overlay"
-        class="fixed inset-0 bg-black/95 backdrop-blur-lg flex flex-col items-center justify-center z-50 p-6 hidden">
-        <div class="glass-panel w-full max-w-sm p-6 space-y-6 text-center border border-indigo-500/20 shadow-2xl">
-            <div class="space-y-2">
+        class="fixed inset-0 bg-slate-950/95 backdrop-blur-xl flex flex-col items-center justify-center z-50 p-6 hidden">
+        <div class="glass-panel w-full max-w-sm p-8 space-y-8 text-center border border-indigo-500/10 shadow-2xl">
+            <div class="space-y-3">
                 <div
-                    class="w-16 h-16 rounded-full bg-indigo-600/20 border border-indigo-500/30 flex items-center justify-center text-indigo-400 font-black text-2xl mx-auto shadow-inner">
+                    class="w-20 h-20 rounded-2xl bg-gradient-to-tr from-indigo-600 to-violet-600 border border-indigo-400/20 flex items-center justify-center text-white font-black text-3xl mx-auto shadow-2xl relative overflow-hidden group">
+                    <span
+                        class="absolute inset-0 bg-white/10 translate-y-full group-hover:translate-y-0 transition-transform duration-300"></span>
                     iT
                 </div>
-                <h2 class="text-xl font-black text-white uppercase tracking-wider">ICT Fix Trader</h2>
-                <p class="text-xs text-slate-400">Premium Firebase Cloud Gateway</p>
+                <h2
+                    class="text-2xl font-black tracking-widest text-white uppercase bg-clip-text text-transparent bg-gradient-to-r from-white via-slate-200 to-slate-400">
+                    ICT Fix Trader</h2>
+                <p class="text-xs text-slate-400 font-medium tracking-wide">Enterprise Level Distributed Secure Database
+                    Pipeline</p>
             </div>
+
+            <div class="p-4 bg-slate-900/50 rounded-xl border border-slate-800/80 text-left space-y-2">
+                <div class="flex items-center gap-2 text-[11px] text-slate-400"><i
+                        class="fa-solid fa-shield-halved text-emerald-400"></i> Encrypted Session Management</div>
+                <div class="flex items-center gap-2 text-[11px] text-slate-400"><i
+                        class="fa-solid fa-server text-indigo-400"></i> Firebase Live Distributed Nodes</div>
+            </div>
+
             <button onclick="handleGoogleLoginAuth()"
-                class="w-full bg-gradient-to-r from-red-600 to-indigo-600 hover:from-red-500 hover:to-indigo-500 text-white text-xs font-bold py-3 rounded-xl transition shadow-lg flex items-center justify-center gap-2">
-                <i class="fa-brands fa-google"></i> Sign In with Google Account
+                class="w-full bg-gradient-to-r from-red-600 via-pink-600 to-indigo-600 hover:opacity-90 text-white text-xs font-bold py-3.5 rounded-xl transition duration-300 shadow-xl flex items-center justify-center gap-3 tracking-wider uppercase">
+                <i class="fa-brands fa-google text-sm"></i> Connect Google Account Securely
             </button>
         </div>
     </div>
 
+    <!-- FROZEN BAN OVERLAY GATE -->
     <div id="blocked-screen-overlay"
-        class="fixed inset-0 bg-black/95 backdrop-blur-md flex flex-col items-center justify-center hidden z-50 text-center p-6">
-        <i class="fa-solid fa-user-slash text-5xl text-red-500 mb-4 animate-bounce"></i>
-        <h2 class="text-xl font-black text-white uppercase">Access Restricted</h2>
-        <p class="text-xs text-slate-400 max-w-xs mt-2">Your profile is frozen by the operator.</p>
+        class="fixed inset-0 bg-slate-950/98 backdrop-blur-2xl flex flex-col items-center justify-center hidden z-50 text-center p-6">
+        <div
+            class="w-24 h-24 rounded-full bg-red-500/10 border border-red-500/20 flex items-center justify-center text-red-500 mb-6 shadow-2xl">
+            <i class="fa-solid fa-user-slash text-4xl animate-pulse"></i>
+        </div>
+        <h2 class="text-2xl font-black text-white uppercase tracking-wider">Node Signature Suspended</h2>
+        <p class="text-sm text-slate-400 max-w-sm mt-3 leading-relaxed">Your cloud profile configuration access has been
+            isolated by the Master Root Administrator Operator control console.</p>
+        <div class="mt-8 text-[11px] text-slate-600 border border-slate-900 px-4 py-2 rounded-xl bg-slate-950">SECURE ID
+            BLOCK LOCK ACTIVE</div>
     </div>
 
+    <!-- ================= ADMINISTRATOR SECURE AUTHENTICATION GATEWAY ================= -->
     <div id="admin-auth-modal"
-        class="fixed inset-0 bg-black/80 backdrop-blur-sm flex items-center justify-center hidden z-50 p-4">
-        <div class="glass-panel w-full max-w-xs p-5 space-y-4 border border-red-500/30">
-            <div class="text-center">
-                <i class="fa-solid fa-lock-open text-red-500 text-2xl mb-1"></i>
-                <h3 class="text-sm font-bold text-white uppercase">Operator Verification</h3>
-                <p class="text-[10px] text-slate-400">পাসওয়ার্ড জানা থাকলে যেকোনো মেম্বার প্যানেল অ্যাক্সেস করতে পারবেন
-                </p>
+        class="fixed inset-0 bg-slate-950/80 backdrop-blur-md flex items-center justify-center hidden z-50 p-4">
+        <div class="glass-panel w-full max-w-xs p-6 space-y-5 border border-red-500/20 shadow-2xl">
+            <div class="text-center space-y-1">
+                <div
+                    class="w-10 h-10 bg-red-500/10 border border-red-500/20 rounded-xl flex items-center justify-center mx-auto mb-1">
+                    <i class="fa-solid fa-terminal text-red-400 text-lg"></i>
+                </div>
+                <h3 class="text-sm font-black text-white uppercase tracking-wider">Operator Terminal Authentication</h3>
+                <p class="text-[10px] text-slate-400">Provide clearance token values to decrypt terminal</p>
             </div>
-            <div class="space-y-2">
-                <input type="text" id="admin-input-user" placeholder="Admin Username"
-                    class="w-full bg-slate-950 border border-slate-800 text-xs text-white rounded-lg px-3 py-2">
-                <input type="password" id="admin-input-pass" placeholder="Admin Password"
-                    class="w-full bg-slate-950 border border-slate-800 text-xs text-white rounded-lg px-3 py-2">
+            <div class="space-y-2.5">
+                <input type="text" id="admin-input-user" placeholder="Root Username"
+                    class="w-full bg-slate-950 border border-slate-800 focus:border-red-500/50 transition rounded-lg px-3 py-2.5 text-xs text-white outline-none">
+                <input type="password" id="admin-input-pass" placeholder="Root Token Key Password"
+                    class="w-full bg-slate-950 border border-slate-800 focus:border-red-500/50 transition rounded-lg px-3 py-2.5 text-xs text-white outline-none">
             </div>
-            <div class="flex gap-2">
+            <div class="flex gap-2 pt-2">
                 <button onclick="closeAdminAuthModal()"
-                    class="w-1/2 bg-slate-800 text-slate-300 text-xs font-bold py-2 rounded-lg">Cancel</button>
+                    class="w-1/2 bg-slate-900 border border-slate-800 hover:bg-slate-800 text-slate-400 text-xs font-bold py-2.5 rounded-lg transition">Abort</button>
                 <button onclick="verifyAdminCredentials()"
-                    class="w-1/2 bg-red-600 text-white text-xs font-bold py-2 rounded-lg">Authorize</button>
+                    class="w-1/2 bg-gradient-to-r from-red-600 to-rose-600 text-white text-xs font-bold py-2.5 rounded-lg transition shadow-lg shadow-red-900/20">Decrypt
+                    Terminal</button>
             </div>
         </div>
     </div>
 
-    <div id="main-app-wrapper" class="hidden">
-        <header class="max-w-md mx-auto mb-6 flex justify-between items-center glass-panel p-4 shadow-2xl">
+    <!-- ================= MASTER SYSTEM APPLICATION APPLICATION HOUSING ================= -->
+    <div id="main-app-wrapper" class="hidden animate-fadeIn">
+
+        <!-- RUNNING HEADER STATION -->
+        <header class="max-w-md mx-auto mb-5 flex justify-between items-center glass-panel p-4 shadow-xl">
             <div class="flex items-center gap-3">
                 <div
-                    class="w-10 h-10 rounded-full bg-indigo-600/20 border border-indigo-500/30 flex items-center justify-center text-indigo-400 font-black text-lg shadow-inner">
-                    iT
-                </div>
+                    class="w-11 h-11 rounded-xl bg-gradient-to-br from-indigo-600/30 to-violet-600/10 border border-indigo-500/20 flex items-center justify-center text-indigo-400 font-black text-xl shadow-inner">
+                    iT</div>
                 <div>
-                    <h1 id="header-user-display-name" class="text-sm font-bold tracking-wide text-gray-200">Loading
-                        Node...</h1>
-                    <p class="text-[10px] text-emerald-400 flex items-center gap-1">
-                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span> Network Node Live
+                    <h1 id="header-user-display-name"
+                        class="text-sm font-black tracking-wide text-slate-100 truncate max-w-[160px]">Loading
+                        Profile...</h1>
+                    <p class="text-[10px] text-emerald-400 font-bold flex items-center gap-1.5 mt-0.5">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span> Cloud Socket Online
                     </p>
                 </div>
             </div>
-            <button onclick="switchTab('profile')"
-                class="w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center border border-slate-700">
-                <i class="fa-regular fa-user text-xs text-gray-300"></i>
-            </button>
+            <div class="flex items-center gap-2">
+                <button onclick="switchTab('profile')"
+                    class="w-9 h-9 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-center shadow-md hover:border-slate-700 transition">
+                    <i class="fa-regular fa-user text-xs text-slate-300"></i>
+                </button>
+            </div>
         </header>
 
-        <main class="max-w-md mx-auto space-y-6 mb-12">
+        <!-- ROUTED MODULE INTERFACES MOUNT CONTAINER -->
+        <main class="max-w-md mx-auto space-y-5 mb-24">
 
-            <section id="tab-home" class="tab-content space-y-6">
+            <!-- ================= INTERFACE MODULE: HOME STAGE ================= -->
+            <section id="tab-home" class="tab-content space-y-5">
+                <!-- WALLET MAIN GLOW CONTAINER -->
                 <div
-                    class="glass-panel p-6 relative overflow-hidden shadow-2xl bg-gradient-to-br from-slate-900/40 via-transparent to-indigo-950/20">
-                    <div class="flex justify-between items-start mb-4">
+                    class="glass-panel p-6 relative overflow-hidden glow-indigo bg-gradient-to-br from-slate-900/60 via-transparent to-indigo-950/20">
+                    <div class="absolute -top-12 -right-12 w-32 h-32 bg-indigo-500/10 rounded-full blur-3xl"></div>
+                    <div class="flex justify-between items-start mb-5 relative z-10">
                         <div>
-                            <p class="text-xs text-slate-400 font-medium uppercase tracking-widest">Available Balance
-                            </p>
-                            <h2 class="text-3xl font-extrabold text-white mt-1">$<span id="main-balance">0.00</span>
+                            <p class="text-[10px] text-slate-400 font-bold uppercase tracking-widest">Available Account
+                                Liquid Assets</p>
+                            <h2 class="text-4xl font-black text-white mt-1 tracking-tight flex items-baseline gap-1">
+                                <span class="text-2xl font-bold text-slate-400">৳</span><span
+                                    id="main-balance">0.00</span>
                             </h2>
                         </div>
                         <span id="kyc-home-badge"
-                            class="bg-amber-500/10 text-amber-400 text-[10px] font-bold px-2.5 py-1 rounded-full border border-amber-500/20">Unverified
-                            Node</span>
+                            class="transition-all duration-300 text-[10px] font-black px-3 py-1.5 rounded-xl uppercase tracking-wider">Loading
+                            Node State...</span>
                     </div>
-                    <div class="grid grid-cols-2 gap-3 pt-3 border-t border-slate-800/60">
+
+                    <!-- REVENUE BOOSTER CLAIM MECHANISM (DAILY STICKER) -->
+                    <div
+                        class="bg-slate-950/80 rounded-xl p-3.5 border border-slate-900 flex justify-between items-center mb-5 relative z-10">
+                        <div class="space-y-0.5">
+                            <h4
+                                class="text-xs font-black text-slate-200 uppercase tracking-wide flex items-center gap-1.5">
+                                <i class="fa-solid fa-gift text-pink-400"></i> Continuous Profit Bonus
+                            </h4>
+                            <p class="text-[10px] text-slate-400">Claim ৳১০ everyday instantly to account</p>
+                        </div>
+                        <button id="daily-claim-master-trigger" onclick="executeDailyFaucetDistributionClaim()"
+                            class="bg-gradient-to-r from-pink-600 to-indigo-600 hover:opacity-90 disabled:from-slate-800 disabled:to-slate-800 disabled:text-slate-500 text-white text-[11px] font-black px-4 py-2 rounded-xl shadow-lg transition tracking-wide uppercase disabled:cursor-not-allowed">Claim
+                            ৳10</button>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-3 relative z-10">
                         <button onclick="switchTab('deposit')"
-                            class="bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold py-2.5 rounded-xl transition shadow-lg flex items-center justify-center gap-2">
-                            <i class="fa-solid fa-wallet text-[11px]"></i> Deposit
+                            class="bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold py-3 rounded-xl transition shadow-lg flex items-center justify-center gap-2 tracking-wide uppercase">
+                            <i class="fa-solid fa-circle-plus text-[12px]"></i> Inject Funds
                         </button>
                         <button onclick="switchTab('withdraw')"
-                            class="bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold py-2.5 rounded-xl transition border border-slate-700 flex items-center justify-center gap-2">
-                            <i class="fa-solid fa-money-bill-transfer text-[11px]"></i> Withdraw
+                            class="bg-slate-900 hover:bg-slate-800 text-slate-200 text-xs font-bold py-3 rounded-xl transition border border-slate-800 flex items-center justify-center gap-2 tracking-wide uppercase">
+                            <i class="fa-solid fa-money-bill-wave text-[12px]"></i> Secure Payout
                         </button>
                     </div>
                 </div>
 
-                <div class="grid grid-cols-4 gap-3">
-                    <button onclick="switchTab('tasks')"
-                        class="glass-panel p-3 text-center hover:bg-slate-800/30 transition group">
+                <!-- SUB PORTAL MATRIX NAVIGATION GRID -->
+                <div class="grid grid-cols-4 gap-2.5">
+                    <button onclick="switchTab('tasks')" class="glass-panel p-3.5 text-center glass-card-interactive">
                         <div
-                            class="w-9 h-9 bg-indigo-500/10 text-indigo-400 rounded-xl flex items-center justify-center mx-auto mb-2 border border-indigo-500/10">
-                            <i class="fa-solid fa-cubes text-sm"></i>
+                            class="w-10 h-10 bg-indigo-500/10 text-indigo-400 rounded-xl flex items-center justify-center mx-auto mb-2 border border-indigo-500/10 shadow-md">
+                            <i class="fa-solid fa-cubes-stacked text-base"></i>
                         </div>
-                        <span class="text-[11px] font-medium text-slate-300">Daily Earn</span>
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-slate-300">20 Stages</span>
                     </button>
-                    <button onclick="switchTab('draw')"
-                        class="glass-panel p-3 text-center hover:bg-slate-800/30 transition group">
+                    <button onclick="switchTab('draw')" class="glass-panel p-3.5 text-center glass-card-interactive">
                         <div
-                            class="w-9 h-9 bg-pink-500/10 text-pink-400 rounded-xl flex items-center justify-center mx-auto mb-2 border border-pink-500/10">
-                            <i class="fa-solid fa-circle-dot text-sm"></i>
+                            class="w-10 h-10 bg-pink-500/10 text-pink-400 rounded-xl flex items-center justify-center mx-auto mb-2 border border-pink-500/10 shadow-md">
+                            <i class="fa-solid fa-compass text-base"></i>
                         </div>
-                        <span class="text-[11px] font-medium text-slate-300">Lucky Draw</span>
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-slate-300">Auto Draw</span>
                     </button>
                     <button onclick="switchTab('verification')"
-                        class="glass-panel p-3 text-center hover:bg-slate-800/30 transition group">
+                        class="glass-panel p-3.5 text-center glass-card-interactive">
                         <div
-                            class="w-9 h-9 bg-amber-500/10 text-amber-400 rounded-xl flex items-center justify-center mx-auto mb-2 border border-amber-500/10">
-                            <i class="fa-solid fa-id-card text-sm"></i>
+                            class="w-10 h-10 bg-amber-500/10 text-amber-400 rounded-xl flex items-center justify-center mx-auto mb-2 border border-amber-500/10 shadow-md">
+                            <i class="fa-solid fa-fingerprint text-base"></i>
                         </div>
-                        <span class="text-[11px] font-medium text-slate-300">Verify ID</span>
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-slate-300">KYC Verify</span>
                     </button>
-                    <button onclick="switchTab('history')"
-                        class="glass-panel p-3 text-center hover:bg-slate-800/30 transition group">
+                    <button onclick="switchTab('history')" class="glass-panel p-3.5 text-center glass-card-interactive">
                         <div
-                            class="w-9 h-9 bg-emerald-500/10 text-emerald-400 rounded-xl flex items-center justify-center mx-auto mb-2 border border-emerald-500/10">
-                            <i class="fa-solid fa-clock-rotate-left text-sm"></i>
+                            class="w-10 h-10 bg-emerald-500/10 text-emerald-400 rounded-xl flex items-center justify-center mx-auto mb-2 border border-emerald-500/10 shadow-md">
+                            <i class="fa-solid fa-receipt text-base"></i>
                         </div>
-                        <span class="text-[11px] font-medium text-slate-300">History</span>
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-slate-300">Ledgers</span>
                     </button>
                 </div>
 
+                <!-- SYSTEM INTEGRATED PUSH ALERTS FEED -->
                 <div class="glass-panel p-4 space-y-3">
-                    <h4 class="text-xs font-bold text-slate-300 flex items-center gap-2">
-                        <i class="fa-solid fa-bell text-sky-400"></i> Platform Inbox & Notifications
-                    </h4>
-                    <div id="user-live-notification-box" class="space-y-2 max-h-32 overflow-y-auto text-[11px]">
-                        <p class="text-slate-500 italic text-center py-2">কোনো ইনবক্স মেসেজ নেই।</p>
+                    <h4 class="text-xs font-black text-slate-300 uppercase tracking-wider flex items-center gap-2"><i
+                            class="fa-solid fa-envelope-open-text text-sky-400 animate-pulse"></i> Terminal Operator
+                        Notification Broadcasts</h4>
+                    <div id="user-live-notification-box" class="space-y-2 max-h-40 overflow-y-auto text-[11px] pr-1">
+                        <p class="text-slate-500 italic text-center py-4">ইনবক্স ফাকা আছে</p>
                     </div>
-                </div>
-
-                <div class="glass-panel p-4 flex justify-between items-center text-xs text-slate-400">
-                    <span><i class="fa-solid fa-clock text-indigo-400 mr-1.5"></i> Live System Clock</span>
-                    <span id="server-time" class="font-bold text-slate-200">00:00:00 AM</span>
                 </div>
             </section>
 
-
-            <section id="tab-draw" class="tab-content space-y-4 hidden">
-                <div class="glass-panel p-5 text-center space-y-4">
-                    <div class="flex justify-between items-center border-b border-slate-800/60 pb-2">
+            <!-- ================= INTERFACE MODULE: COMPASS WHEEL GAME DRAW ================= -->
+            <section id="tab-draw" class="tab-content space-y-5 hidden">
+                <div class="glass-panel p-5 text-center space-y-5">
+                    <div class="flex justify-between items-center border-b border-slate-900 pb-3">
                         <div class="text-left">
-                            <h3 class="text-base font-black tracking-wide text-slate-100 uppercase">Compass Smart Draw
-                            </h3>
-                            <p class="text-[10px] text-red-400 font-bold mt-0.5">⚠️ সর্বনিম্ন ঘর উইনার | ১ জন বিড করলেও
-                                ১ মিনিট পর পর ড্র চালু হবে</p>
+                            <h3 class="text-sm font-black text-slate-100 uppercase tracking-wider">Dynamic Risk Pool
+                                Algorithm</h3>
+                            <p class="text-[10px] text-red-400 font-bold">সর্বনিম্ন এমাউন্ট পুল বিজয়ী ডিক্লেয়ারেশন
+                                মেকানিজম</p>
                         </div>
-                        <div id="draw-timer-countdown-badge"
-                            class="bg-pink-500/10 text-pink-400 border border-pink-500/20 text-[10px] font-bold px-2.5 py-1 rounded-full">
-                            <i class="fa-solid fa-stopwatch mr-1"></i> Next Draw: <span
-                                id="global-draw-seconds-label">60</span>s
-                        </div>
-                    </div>
-
-                    <div class="roulette-container my-4">
-                        <div id="compass-wheel-element" class="compass-wheel">
-                            <span class="wheel-label top-4 left-1/2 -translate-x-1/2">A</span>
-                            <span class="wheel-label right-5 top-1/2 -translate-y-1/2">B</span>
-                            <span class="wheel-label bottom-4 left-1/2 -translate-x-1/2">C</span>
-                            <span class="wheel-label left-5 top-1/2 -translate-y-1/2">D</span>
-                        </div>
-                        <div id="compass-needle-element" class="compass-needle"></div>
-                        <div class="compass-center"></div>
-                    </div>
-
-                    <div
-                        class="grid grid-cols-4 gap-2 text-center text-[11px] bg-slate-950/80 p-2.5 rounded-xl border border-slate-800">
-                        <div class="bg-red-500/10 p-1.5 rounded border border-red-500/20"><span
-                                class="block font-black text-red-400">A</span>$<span id="pool-amt-A">0</span></div>
-                        <div class="bg-blue-500/10 p-1.5 rounded border border-blue-500/20"><span
-                                class="block font-black text-blue-400">B</span>$<span id="pool-amt-B">0</span></div>
-                        <div class="bg-emerald-500/10 p-1.5 rounded border border-emerald-500/20"><span
-                                class="block font-black text-emerald-400">C</span>$<span id="pool-amt-C">0</span></div>
-                        <div class="bg-amber-500/10 p-1.5 rounded border border-amber-500/20"><span
-                                class="block font-black text-amber-400">D</span>$<span id="pool-amt-D">0</span></div>
-                    </div>
-
-                    <div class="bg-slate-950/40 p-4 rounded-xl border border-slate-800 text-left space-y-3">
-                        <div class="grid grid-cols-2 gap-2">
-                            <div>
-                                <label class="text-[10px] text-slate-400 block mb-1">Select Slot Zone</label>
-                                <select id="draw-user-zone-pick"
-                                    class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2 py-1.5 text-xs text-white">
-                                    <option value="A">Slot Zone A (Red)</option>
-                                    <option value="B">Slot Zone B (Blue)</option>
-                                    <option value="C">Slot Zone C (Green)</option>
-                                    <option value="D">Slot Zone D (Yellow)</option>
-                                </select>
-                            </div>
-                            <div>
-                                <label class="text-[10px] text-slate-400 block mb-1">Bet Size (USD)</label>
-                                <input type="number" id="draw-user-bet-amount" placeholder="Amount"
-                                    class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2 py-1.5 text-xs text-white">
-                            </div>
-                        </div>
-                        <button onclick="executeDrawStakePlacement()"
-                            class="w-full bg-gradient-to-r from-pink-600 to-purple-600 text-white text-xs font-bold py-2.5 rounded-xl transition shadow-lg">Commit
-                            Bid Token</button>
-                    </div>
-
-                    <div class="text-left space-y-2 mt-4">
-                        <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider"><i
-                                class="fa-solid fa-trophy text-amber-400 mr-1.5"></i> Live Draw Winners History</h4>
                         <div
-                            class="bg-slate-950/90 rounded-xl p-3 border border-slate-800 max-h-40 overflow-y-auto text-[11px]">
-                            <table class="w-full text-left">
-                                <thead>
-                                    <tr class="border-b border-slate-800 text-slate-500 text-[10px] uppercase">
-                                        <th class="pb-1">User Node</th>
-                                        <th class="pb-1">Picked</th>
-                                        <th class="pb-1 text-right">Result Amount</th>
-                                    </tr>
-                                </thead>
-                                <tbody id="draw-live-history-rows" class="divide-y divide-slate-900 text-slate-300">
-                                </tbody>
-                            </table>
+                            class="bg-pink-500/10 text-pink-400 border border-pink-500/20 text-xs font-black px-3 py-1 rounded-xl shadow-inner">
+                            Next Spin: <span id="global-draw-seconds-label" class="text-white font-mono">60</span>s
                         </div>
                     </div>
-                </div>
-            </section>
 
-
-            <section id="tab-tasks" class="tab-content space-y-4 hidden">
-                <div class="glass-panel p-4 bg-red-950/20 border border-red-500/20 text-center space-y-1">
-                    <h3 class="text-xs font-black uppercase text-red-400 tracking-wider">
-                        <i class="fa-solid fa-triangle-exclamation"></i> Verification Required Notice
-                    </h3>
-                    <p class="text-[11px] text-slate-300 leading-normal">
-                        টাস্ক কমপ্লিট করতে হলে অবশ্যই **ID Verified** করতে হবে। একটি টাস্ক অ্যাপ্রুভ হওয়ার পর ক্রমান্বয়ে
-                        পরবর্তী টাস্ক আনলক হবে।
-                    </p>
-                </div>
-                <div id="task-lock-status-banner" class="hidden p-3 rounded-xl text-xs font-medium text-center"></div>
-                <div id="linear-tasks-bucket-list" class="space-y-2.5"></div>
-            </section>
-
-
-            <section id="tab-deposit" class="tab-content space-y-4 hidden">
-                <div class="glass-panel p-5 space-y-4">
-                    <h3 class="text-base font-bold text-slate-100 flex items-center gap-2"><i
-                            class="fa-solid fa-wallet text-indigo-400"></i> Deposit Gateway</h3>
-                    <div class="grid grid-cols-3 gap-2">
-                        <button type="button" id="dep-btn-bKash" onclick="selectDepositGateway('bKash')"
-                            class="gateway-select-btn border border-slate-800 bg-slate-900/40 p-3 rounded-xl text-center text-pink-500 text-xs font-bold transition">bKash</button>
-                        <button type="button" id="dep-btn-Nagad" onclick="selectDepositGateway('Nagad')"
-                            class="gateway-select-btn border border-slate-800 bg-slate-900/40 p-3 rounded-xl text-center text-orange-500 text-xs font-bold transition">Nagad</button>
-                        <button type="button" id="dep-btn-Rocket" onclick="selectDepositGateway('Rocket')"
-                            class="gateway-select-btn border border-slate-800 bg-slate-900/40 p-3 rounded-xl text-center text-purple-400 text-xs font-bold transition">Rocket</button>
+                    <!-- ROTATIONAL GRAPHICS NODE -->
+                    <div class="compass-wheel-container my-6">
+                        <div id="compass-wheel-element" class="compass-wheel-core">
+                            <span
+                                class="absolute top-4 left-1/2 -translate-x-1/2 font-black text-white text-sm tracking-tight drop-shadow-md">A</span>
+                            <span
+                                class="absolute right-5 top-1/2 -translate-y-1/2 font-black text-white text-sm tracking-tight drop-shadow-md">B</span>
+                            <span
+                                class="absolute bottom-4 left-1/2 -translate-x-1/2 font-black text-white text-sm tracking-tight drop-shadow-md">C</span>
+                            <span
+                                class="absolute left-5 top-1/2 -translate-y-1/2 font-black text-white text-sm tracking-tight drop-shadow-md">D</span>
+                        </div>
+                        <div id="compass-needle-element" class="compass-needle-element"></div>
+                        <div class="compass-center-pivot"></div>
                     </div>
-                    <div class="space-y-3 pt-2">
-                        <input type="number" id="deposit-amount" placeholder="Amount ($)"
-                            class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2 text-xs text-white">
-                        <input type="text" id="deposit-txnid" placeholder="Transaction ID"
-                            class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2 text-xs text-white">
-                        <button onclick="submitDepositForm()"
-                            class="w-full bg-indigo-600 hover:bg-indigo-500 transition font-bold text-white text-xs py-2.5 rounded-xl">Submit
-                            Deposit Request</button>
+
+                    <!-- QUANTITATIVE LIVE METRIC FOOTER -->
+                    <div
+                        class="grid grid-cols-4 gap-2 text-[11px] bg-slate-950/80 p-3 rounded-xl border border-slate-900 font-mono">
+                        <div class="border-r border-slate-900/60"><span class="text-red-400 font-bold block mb-0.5">Pool
+                                A</span> ৳<span id="pool-amt-A" class="text-white">0</span></div>
+                        <div class="border-r border-slate-900/60"><span
+                                class="text-blue-400 font-bold block mb-0.5">Pool B</span> ৳<span id="pool-amt-B"
+                                class="text-white">0</span></div>
+                        <div class="border-r border-slate-900/60"><span
+                                class="text-emerald-400 font-bold block mb-0.5">Pool C</span> ৳<span id="pool-amt-C"
+                                class="text-white">0</span></div>
+                        <div><span class="text-amber-400 font-bold block mb-0.5">Pool D</span> ৳<span id="pool-amt-D"
+                                class="text-white">0</span></div>
                     </div>
+
+                    <!-- OPERATION INTERACTION FORM -->
+                    <div class="grid grid-cols-2 gap-2.5 text-left pt-2">
+                        <div class="space-y-1">
+                            <label class="text-[10px] uppercase font-bold text-slate-400 tracking-wider">Target
+                                Node</label>
+                            <select id="draw-user-zone-pick"
+                                class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2.5 text-xs text-white outline-none focus:border-pink-500/40">
+                                <option value="A">Zone A (Red Alpha)</option>
+                                <option value="B">Zone B (Blue Beta)</option>
+                                <option value="C">Zone C (Green Gamma)</option>
+                                <option value="D">Zone D (Yellow Delta)</option>
+                            </select>
+                        </div>
+                        <div class="space-y-1">
+                            <label class="text-[10px] uppercase font-bold text-slate-400 tracking-wider">Investment
+                                Cap</label>
+                            <input type="number" id="draw-user-bet-amount" placeholder="৳ Amount"
+                                class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2.5 text-xs text-white outline-none focus:border-pink-500/40 font-mono">
+                        </div>
+                    </div>
+
+                    <button onclick="executeDrawStakePlacement()"
+                        class="w-full bg-gradient-to-r from-pink-600 via-purple-600 to-indigo-600 text-white text-xs font-black py-3 rounded-xl shadow-lg uppercase tracking-wider transition hover:opacity-90">Commit
+                        Liquidity to Selected Zone</button>
                 </div>
-            </section>
 
-
-            <section id="tab-withdraw" class="tab-content space-y-4 hidden">
-                <div class="glass-panel p-5 space-y-4">
-                    <h3 class="text-base font-bold text-slate-100 flex items-center gap-2"><i
-                            class="fa-solid fa-money-bill-transfer text-emerald-400"></i> Withdraw</h3>
-                    <div class="space-y-3">
-                        <select id="withdraw-method"
-                            class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2 text-xs text-white">
-                            <option value="bKash">bKash</option>
-                            <option value="Nagad">Nagad</option>
-                            <option value="Rocket">Rocket</option>
-                        </select>
-                        <input type="tel" id="withdraw-account" placeholder="01XXXXXXXXX"
-                            class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2 text-xs text-white">
-                        <input type="number" id="withdraw-amount" placeholder="Amount ($)"
-                            class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2 text-xs text-white">
-                        <button onclick="submitWithdrawalForm()"
-                            class="w-full bg-emerald-600 hover:bg-emerald-500 transition text-white text-xs font-bold py-2.5 rounded-xl">Request
-                            Payout</button>
-                    </div>
-                </div>
-            </section>
-
-
-            <section id="tab-verification" class="tab-content space-y-4 hidden">
-                <div class="glass-panel p-5 space-y-4">
-                    <h3 class="text-base font-bold text-slate-100 flex items-center gap-2"><i
-                            class="fa-solid fa-id-card text-amber-400"></i> Identity Audit KYC</h3>
-                    <div class="bg-amber-600/10 border border-amber-500/30 p-3 rounded-xl text-[11px] text-slate-300">
-                        <p class="font-bold text-amber-400">নির্দেশনা:</p>
-                        <p>ভেরিফিকেশন ফি ১০০ টাকা পাঠাতে হবে। অ্যাকাউন্ট ভেরিফাইড না হলে কাজ করা যাবে না।</p>
-                    </div>
-                    <div class="space-y-3">
-                        <input type="tel" id="kyc-bkash-num" placeholder="bKash Number"
-                            class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2 text-xs text-white">
-                        <input type="text" id="kyc-bkash-txnid" placeholder="Fee Transaction ID"
-                            class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2 text-xs text-white">
-                        <input type="number" id="kyc-nid-number" placeholder="NID Number Serial"
-                            class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2 text-xs text-white">
-                        <button onclick="processKycSubmissionOrder()"
-                            class="w-full bg-amber-600 hover:bg-amber-500 transition text-white text-xs font-bold py-2.5 rounded-xl">Submit
-                            Audit Files</button>
-                    </div>
-                </div>
-            </section>
-
-
-            <section id="tab-history" class="tab-content space-y-4 hidden">
-                <div class="glass-panel p-5 space-y-3">
-                    <h3 class="text-base font-bold text-slate-100">Operation Ledgers</h3>
-                    <div class="overflow-x-auto w-full">
-                        <table class="w-full text-left text-xs">
+                <!-- LUCKY DRAW ROUND LOG HISTORY ARCHIVE (NEWLY REBUILT STRUCT) -->
+                <div class="glass-panel p-4 space-y-3">
+                    <h4 class="text-xs font-black text-slate-200 uppercase tracking-wider flex items-center gap-2"><i
+                            class="fa-solid fa-chart-line text-pink-400"></i> Global Draw Realtime Audits</h4>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-[11px] font-mono">
                             <thead>
-                                <tr class="border-b border-slate-800 text-slate-400 text-[10px] uppercase">
-                                    <th class="pb-2">Type</th>
-                                    <th class="pb-2">Amount</th>
-                                    <th class="pb-2">Details</th>
-                                    <th class="pb-2 text-right">Status</th>
+                                <tr class="border-b border-slate-900 text-slate-400 font-sans uppercase text-[10px]">
+                                    <th class="pb-2">Account</th>
+                                    <th class="pb-2">Target</th>
+                                    <th class="pb-2">Stake</th>
+                                    <th class="pb-2 text-right">Result</th>
                                 </tr>
                             </thead>
-                            <tbody id="history-rows-bucket" class="divide-y divide-slate-900 text-slate-300"></tbody>
+                            <tbody id="global-draw-history-rows" class="divide-y divide-slate-950/40 text-slate-300">
+                                <tr>
+                                    <td colspan="4" class="text-center text-slate-500 italic py-4">No real-time bid
+                                        transactions running</td>
+                                </tr>
+                            </tbody>
                         </table>
                     </div>
                 </div>
             </section>
 
+            <!-- ================= INTERFACE MODULE: 20-STAGE LINEAR SEQUENTIAL REWARD TASK LOOP ================= -->
+            <section id="tab-tasks" class="tab-content space-y-4 hidden">
+                <div class="glass-panel p-4 bg-red-950/20 border border-red-500/20 text-center space-y-1.5 shadow-xl">
+                    <h3
+                        class="text-xs font-black uppercase text-red-400 tracking-wider flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-triangle-exclamation"></i> Security Verification Verification Loop
+                    </h3>
+                    <p class="text-[11px] text-slate-300 leading-relaxed">টাস্ক কমপ্লিট করার পূর্বশর্ত হলো একাউন্ট
+                        অবশ্যই **ID Verified** হতে হবে। একটি টাস্ক অ্যাপ্রুভড হওয়া সাপেক্ষে পরবর্তী টাস্ক ধারাবাহিক
+                        ক্রমানুসারে স্বয়ংক্রিয়ভাবে ওপেন হবে।</p>
+                </div>
 
-            <section id="tab-profile" class="tab-content space-y-4 hidden">
-                <div class="glass-panel p-5 text-center space-y-4">
-                    <div
-                        class="w-16 h-16 bg-indigo-600 rounded-full flex items-center justify-center mx-auto text-xl font-bold">
-                        <i class="fa-brands fa-google text-lg"></i>
+                <div id="task-lock-status-banner"
+                    class="p-3.5 rounded-2xl text-xs font-black text-center transition-all duration-300"></div>
+
+                <!-- PROGRESS LOOPS BUILDER TARGET -->
+                <div id="linear-tasks-bucket-list" class="space-y-4"></div>
+            </section>
+
+            <!-- ================= INTERFACE MODULE: LIQUID DEPOSIT PORTAL ================= -->
+            <section id="tab-deposit" class="tab-content space-y-5 hidden">
+                <div class="glass-panel p-5 space-y-4 shadow-2xl">
+                    <h3 class="text-sm font-black text-slate-100 uppercase tracking-wider flex items-center gap-2"><i
+                            class="fa-solid fa-wallet text-indigo-400"></i> Local Merchant Deposit API Interceptor</h3>
+
+                    <div class="grid grid-cols-3 gap-2">
+                        <button type="button" id="dep-btn-bKash" onclick="selectDepositGateway('bKash')"
+                            class="gateway-select-btn bg-slate-950/60 border border-slate-900 p-3 rounded-xl text-xs font-black text-pink-500 transition duration-300">bKash</button>
+                        <button type="button" id="dep-btn-Nagad" onclick="selectDepositGateway('Nagad')"
+                            class="gateway-select-btn bg-slate-950/60 border border-slate-900 p-3 rounded-xl text-xs font-black text-orange-500 transition duration-300">Nagad</button>
+                        <button type="button" id="dep-btn-Rocket" onclick="selectDepositGateway('Rocket')"
+                            class="gateway-select-btn bg-slate-950/60 border border-slate-900 p-3 rounded-xl text-xs font-black text-purple-400 transition duration-300">Rocket</button>
                     </div>
-                    <div>
-                        <h3 id="profile-display-real-name" class="text-base font-black text-slate-200">Loading User...
-                        </h3>
-                        <p id="profile-display-gmail" class="text-[11px] text-indigo-400 mt-1">loading...</p>
-                    </div>
-                    <div class="border-t border-slate-800 pt-3 text-left">
-                        <div class="flex justify-between text-xs py-1.5">
-                            <span class="text-slate-400">Verification Status</span>
-                            <span id="kyc-badge-status"
-                                class="text-amber-400 font-bold bg-amber-500/5 px-2 py-0.5 rounded text-[10px]">Unverified</span>
+
+                    <div class="space-y-3 pt-2">
+                        <div class="space-y-1">
+                            <label class="text-[10px] uppercase font-bold text-slate-400 tracking-wider">Amount to
+                                Inject</label>
+                            <input type="number" id="deposit-amount" placeholder="Amount (৳)"
+                                class="w-full bg-slate-950 border border-slate-800 rounded-xl p-3 text-xs text-white outline-none focus:border-indigo-500/40 font-mono">
+                        </div>
+                        <div class="space-y-1">
+                            <label class="text-[10px] uppercase font-bold text-slate-400 tracking-wider">Transaction
+                                Identification Key (TxnID)</label>
+                            <input type="text" id="deposit-txnid" placeholder="Provide complete TxnID string"
+                                class="w-full bg-slate-950 border border-slate-800 rounded-xl p-3 text-xs text-white outline-none focus:border-indigo-500/40 font-mono select-all">
                         </div>
                     </div>
-                    <button onclick="openAdminAuthModal()"
-                        class="w-full bg-gradient-to-r from-red-600 via-purple-600 to-indigo-600 hover:from-red-500 hover:to-indigo-500 text-white text-xs font-bold py-2.5 rounded-xl shadow-lg border border-white/10 transition">
-                        <i class="fa-solid fa-toolbox mr-1.5"></i> Open Admin Panel Control
-                    </button>
-                    <button onclick="handleApplicationLogoutSequence()"
-                        class="w-full bg-red-600/20 hover:bg-red-600 text-red-400 hover:text-white border border-red-500/30 text-xs font-bold py-2.5 rounded-xl transition flex items-center justify-center gap-2">
-                        <i class="fa-solid fa-right-from-bracket"></i> Logout Session
-                    </button>
+
+                    <button onclick="submitDepositForm()"
+                        class="w-full bg-gradient-to-r from-indigo-600 to-violet-600 text-white text-xs font-black py-3 rounded-xl uppercase tracking-wider shadow-lg">Submit
+                        Verification Request Packet</button>
                 </div>
             </section>
 
+            <!-- ================= INTERFACE MODULE: SECURE PAYOUT WITHDRAWAL ================= -->
+            <section id="tab-withdraw" class="tab-content space-y-5 hidden">
+                <div class="glass-panel p-5 space-y-4 shadow-2xl">
+                    <h3 class="text-sm font-black text-slate-100 uppercase tracking-wider flex items-center gap-2"><i
+                            class="fa-solid fa-money-bill-transfer text-emerald-400"></i> Asset Liquidation Node Gateway
+                    </h3>
 
-            <section id="tab-admin-dashboard" class="tab-content space-y-5 hidden">
-                <div class="glass-panel p-5 border border-red-500/20 space-y-4">
-                    <div class="flex justify-between items-center pb-2 border-b border-slate-800">
-                        <h3 class="text-base font-bold text-red-400 flex items-center gap-2">
-                            <i class="fa-solid fa-shield-halved"></i> Cloud Control Station
-                        </h3>
+                    <div class="space-y-3">
+                        <div class="space-y-1">
+                            <label class="text-[10px] uppercase font-bold text-slate-400 tracking-wider">Distribution
+                                Method</label>
+                            <select id="withdraw-method"
+                                class="w-full bg-slate-950 border border-slate-800 rounded-xl p-3 text-xs text-white outline-none focus:border-emerald-500/40">
+                                <option value="bKash">bKash (Personal/Agent)</option>
+                                <option value="Nagad">Nagad (Personal)</option>
+                                <option value="Rocket">Rocket (12-Digit Wallet ID)</option>
+                            </select>
+                        </div>
+                        <div class="space-y-1">
+                            <label class="text-[10px] uppercase font-bold text-slate-400 tracking-wider">Target Account
+                                Digit Line</label>
+                            <input type="tel" id="withdraw-account" placeholder="Wallet Identification Number"
+                                class="w-full bg-slate-950 border border-slate-800 rounded-xl p-3 text-xs text-white outline-none focus:border-emerald-500/40 font-mono">
+                        </div>
+                        <div class="space-y-1">
+                            <label class="text-[10px] uppercase font-bold text-slate-400 tracking-wider">Volume of
+                                Liquid Cash</label>
+                            <input type="number" id="withdraw-amount" placeholder="Amount (৳)"
+                                class="w-full bg-slate-950 border border-slate-800 rounded-xl p-3 text-xs text-white outline-none focus:border-emerald-500/40 font-mono">
+                        </div>
+                    </div>
+
+                    <button onclick="submitWithdrawalForm()"
+                        class="w-full bg-gradient-to-r from-emerald-600 to-teal-600 text-white text-xs font-black py-3 rounded-xl uppercase tracking-wider shadow-lg">Execute
+                        Liquidation Pipeline</button>
+                </div>
+            </section>
+
+            <!-- ================= INTERFACE MODULE: SECURITY ARCHIVE KYC VERIFICATION ================= -->
+            <section id="tab-verification" class="tab-content space-y-5 hidden">
+                <div class="glass-panel p-5 space-y-4 shadow-2xl">
+                    <h3 class="text-sm font-black text-slate-100 uppercase tracking-wider flex items-center gap-2"><i
+                            class="fa-solid fa-address-card text-amber-400"></i> Node Identity Audit (KYC Node Upgrade)
+                    </h3>
+
+                    <div
+                        class="p-3 bg-amber-500/5 border border-amber-500/20 text-amber-400 rounded-xl text-[10px] font-medium leading-relaxed">
+                        ⚠️ **Notice Engine:** KYC ভেরিফিকেশনের জন্য অবশ্যই ৳১০০ ফি পেমেন্ট করে TxnID সাবমিট করতে হবে।
+                        আইডি ভেরিফিকেশন সাকসেসফুল হলে অ্যাকাউন্ট ট্রাস্ট রেটিং আপগ্রেড হবে।
+                    </div>
+
+                    <div class="space-y-3">
+                        <div class="space-y-1">
+                            <label class="text-[10px] uppercase font-bold text-slate-400 tracking-wider">bKash Account
+                                Number</label>
+                            <input type="tel" id="kyc-bkash-num" placeholder="01XXXXXXXXX"
+                                class="w-full bg-slate-950 border border-slate-800 rounded-xl p-3 text-xs text-white outline-none focus:border-amber-500/40 font-mono">
+                        </div>
+                        <div class="space-y-1">
+                            <label class="text-[10px] uppercase font-bold text-slate-400 tracking-wider">Activation
+                                Token Fee TxnID (100 TK)</label>
+                            <input type="text" id="kyc-bkash-txnid" placeholder="Transaction ID configuration token"
+                                class="w-full bg-slate-950 border border-slate-800 rounded-xl p-3 text-xs text-white outline-none focus:border-amber-500/40 font-mono">
+                        </div>
+                        <div class="space-y-1">
+                            <label class="text-[10px] uppercase font-bold text-slate-400 tracking-wider">National
+                                Identity Code (NID Number)</label>
+                            <input type="number" id="kyc-nid-number" placeholder="NID Document Identity Line"
+                                class="w-full bg-slate-950 border border-slate-800 rounded-xl p-3 text-xs text-white outline-none focus:border-amber-500/40 font-mono">
+                        </div>
+                    </div>
+
+                    <button onclick="processKycSubmissionOrder()"
+                        class="w-full bg-gradient-to-r from-amber-600 to-yellow-600 text-white text-xs font-black py-3 rounded-xl uppercase tracking-wider shadow-lg">Push
+                        Data to Identity Audit Broker</button>
+                </div>
+            </section>
+
+            <!-- ================= INTERFACE MODULE: FINANCIAL RECORDS SYSTEM LEDGERS ================= -->
+            <section id="tab-history" class="tab-content space-y-4 hidden">
+                <div class="glass-panel p-4 space-y-3 shadow-xl">
+                    <h3 class="text-sm font-black text-slate-100 uppercase tracking-wider">Cryptographic User Log Ledger
+                        Entries</h3>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-[11px] font-mono">
+                            <thead>
+                                <tr class="border-b border-slate-900 text-slate-400 font-sans uppercase text-[10px]">
+                                    <th class="pb-2">Operation Model</th>
+                                    <th class="pb-2">Allocation</th>
+                                    <th class="pb-2">Details Mapping</th>
+                                    <th class="pb-2 text-right">Integrity Verification</th>
+                                </tr>
+                            </thead>
+                            <tbody id="history-rows-bucket" class="divide-y divide-slate-950/40 text-slate-300">
+                                <tr>
+                                    <td colspan="4" class="text-center text-slate-500 italic py-4">No data logs compiled
+                                        yet in local state</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= INTERFACE MODULE: CORE SECURITY CLOUD PROFILE ================= -->
+            <section id="tab-profile" class="tab-content space-y-4 hidden">
+                <div class="glass-panel p-6 text-center space-y-4 shadow-2xl">
+                    <div
+                        class="w-16 h-16 bg-gradient-to-br from-indigo-600 to-violet-600 rounded-2xl flex items-center justify-center mx-auto font-black text-white text-xl shadow-lg shadow-indigo-950">
+                        <i class="fa-solid fa-fingerprint"></i>
+                    </div>
+                    <div class="space-y-0.5">
+                        <h3 id="profile-display-real-name" class="text-base font-black text-slate-100 tracking-wide">
+                            Loading Profile User...</h3>
+                        <p id="profile-display-gmail" class="text-xs text-indigo-400 font-mono select-all">Processing
+                            Socket Address...</p>
+                    </div>
+
+                    <div class="flex justify-between items-center text-xs border-t border-slate-900 pt-4 px-1">
+                        <span class="text-slate-400 font-medium">Distributed Node Status</span>
+                        <span id="kyc-badge-status" class="font-black text-[11px] uppercase tracking-wider">Unknown
+                            Flag</span>
+                    </div>
+
+                    <button onclick="openAdminAuthModal()"
+                        class="w-full bg-gradient-to-r from-red-600 via-rose-600 to-amber-600 text-white text-xs font-black py-3 rounded-xl shadow-xl uppercase tracking-wider transition hover:opacity-95">
+                        <i class="fa-solid fa-shield-halved mr-2"></i>Decrypt Master Operator Panel Terminal
+                    </button>
+
+                    <button onclick="handleApplicationLogoutSequence()"
+                        class="w-full bg-slate-950 border border-slate-900 hover:bg-red-950/20 hover:border-red-900/30 text-red-400 text-xs font-bold py-3 rounded-xl transition uppercase tracking-wide">Secure
+                        Demount Session</button>
+                </div>
+            </section>
+
+            <!-- ========================================================================= -->
+            <!-- ================== MASTER OPERATION CONTROLLER DASHBOARD ================== -->
+            <!-- ========================================================================= -->
+            <section id="tab-admin-dashboard" class="tab-content space-y-5 hidden animate-fadeIn">
+                <div class="glass-panel p-5 border border-red-500/20 space-y-5 shadow-2xl relative">
+                    <div
+                        class="absolute top-0 left-1/4 right-1/4 h-[1px] bg-gradient-to-r from-transparent via-red-500/50 to-transparent">
+                    </div>
+
+                    <div class="flex justify-between items-center pb-3 border-b border-slate-900">
+                        <div class="flex items-center gap-2">
+                            <span class="w-2 h-2 rounded-full bg-red-500 animate-ping"></span>
+                            <h3 class="text-sm font-black text-red-400 uppercase tracking-widest"><i
+                                    class="fa-solid fa-screwdriver-wrench mr-1"></i>Master Command Station Terminal</h3>
+                        </div>
                         <button onclick="exitAdminPanelDashboard()"
-                            class="text-xs bg-slate-800 px-3 py-1.5 rounded-lg text-slate-300">Exit Panel</button>
+                            class="text-[10px] bg-slate-950 border border-slate-800 hover:bg-slate-900 px-3 py-1 rounded-lg text-slate-300 font-black uppercase tracking-wider transition">Exit
+                            Platform</button>
                     </div>
 
-                    <div class="grid grid-cols-4 gap-1">
+                    <!-- ADMIN PORTAL SUB-TAB TOGGLE ENGINE -->
+                    <div class="grid grid-cols-4 gap-1.5 bg-slate-950/60 p-1 rounded-xl border border-slate-900">
                         <button onclick="switchAdminSubQueue('deposit')" id="btn-sub-deposit"
-                            class="text-[10px] font-bold py-2 rounded text-center bg-red-500/20 text-red-400">Deposit</button>
+                            class="text-[10px] font-black py-2 rounded-lg text-center uppercase tracking-wider transition">Deposit</button>
                         <button onclick="switchAdminSubQueue('withdraw')" id="btn-sub-withdraw"
-                            class="text-[10px] font-bold py-2 rounded text-center bg-slate-950/60 text-slate-400">Withdraw</button>
+                            class="text-[10px] font-black py-2 rounded-lg text-center uppercase tracking-wider transition">Withdraw</button>
                         <button onclick="switchAdminSubQueue('tasks')" id="btn-sub-tasks"
-                            class="text-[10px] font-bold py-2 rounded text-center bg-slate-950/60 text-slate-400">Task/KYC</button>
+                            class="text-[10px] font-black py-2 rounded-lg text-center uppercase tracking-wider transition">Tasks/KYC</button>
                         <button onclick="switchAdminSubQueue('users')" id="btn-sub-users"
-                            class="text-[10px] font-bold py-2 rounded text-center bg-slate-950/60 text-slate-400">User
-                            List</button>
+                            class="text-[10px] font-black py-2 rounded-lg text-center uppercase tracking-wider transition">All
+                            Users</button>
                     </div>
 
-                    <div class="bg-slate-950/80 p-3 rounded-xl border border-slate-800 space-y-2">
-                        <h4 class="text-[11px] font-bold text-sky-400 uppercase tracking-wide">
-                            <i class="fa-solid fa-paper-plane"></i> Dispatch Emergency Live Push Notification
+                    <!-- BROADCAST OUTBOUND PUSH SERVER COMPONENT -->
+                    <div class="bg-slate-950 p-4 rounded-xl border border-slate-900 space-y-3">
+                        <h4
+                            class="text-[10px] font-black text-sky-400 uppercase tracking-wider flex items-center gap-1.5">
+                            <i class="fa-solid fa-satellite-dish"></i> Dispatch Dynamic Cluster Push Alert
                         </h4>
                         <div class="grid grid-cols-3 gap-2">
-                            <input type="text" id="admin-target-sms-email" placeholder="Target User Gmail / All"
-                                class="col-span-2 bg-slate-900 border border-slate-700 rounded-lg px-2 py-1 text-xs text-white">
+                            <input type="text" id="admin-target-sms-email" placeholder="User Gmail Address / 'All'"
+                                class="col-span-2 bg-slate-900 border border-slate-800 rounded-lg px-2.5 py-2 text-xs text-white outline-none focus:border-sky-500/30 font-mono">
                             <button onclick="dispatchLiveAdminSms()"
-                                class="bg-emerald-600 text-white text-[10px] font-bold rounded-lg py-1">Broadcast</button>
+                                class="bg-gradient-to-r from-sky-600 to-blue-600 text-white text-[10px] font-black rounded-xl uppercase tracking-wider transition hover:opacity-90">Dispatch</button>
                         </div>
                         <input type="text" id="admin-target-sms-content"
-                            placeholder="Type notification alert message text here..."
-                            class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2 py-1 text-xs text-white">
+                            placeholder="Compile textual system broadcast alert message payload..."
+                            class="w-full bg-slate-900 border border-slate-800 rounded-lg p-2.5 text-xs text-white outline-none focus:border-sky-500/30">
                     </div>
 
-                    <div id="admin-queue-container" class="space-y-2 max-h-[350px] overflow-y-auto pt-2"></div>
+                    <!-- SYSTEM DYNAMIC DATA MATRIX TRACKING FEED -->
+                    <div id="admin-queue-container" class="space-y-3 max-h-[420px] overflow-y-auto pr-1"></div>
                 </div>
             </section>
 
         </main>
 
+        <!-- STATIC CENTRAL FOOTER MATRIX ARCHITECTURE -->
         <nav
-            class="fixed bottom-0 left-0 right-0 glass-nav z-40 py-2.5 px-6 flex justify-between items-center max-w-md mx-auto rounded-t-2xl shadow-2xl">
+            class="fixed bottom-0 left-0 right-0 glass-nav z-40 py-2.5 px-6 flex justify-between items-center max-w-md mx-auto rounded-t-3xl shadow-2xl">
             <button onclick="switchTab('home')" id="nav-btn-home"
-                class="nav-link-item flex flex-col items-center gap-1 text-indigo-400"><i
-                    class="fa-solid fa-house text-sm"></i><span class="text-[9px] font-bold">Home</span></button>
+                class="nav-link-item flex flex-col items-center gap-1 text-slate-400 transition-all duration-300"><i
+                    class="fa-solid fa-house-crack text-sm"></i><span
+                    class="text-[9px] font-bold uppercase tracking-wider">Home</span></button>
             <button onclick="switchTab('draw')" id="nav-btn-draw"
-                class="nav-link-item flex flex-col items-center gap-1 text-slate-400"><i
-                    class="fa-solid fa-circle-dot text-sm"></i><span class="text-[9px] font-bold">Draw</span></button>
+                class="nav-link-item flex flex-col items-center gap-1 text-slate-400 transition-all duration-300"><i
+                    class="fa-solid fa-compass text-sm"></i><span
+                    class="text-[9px] font-bold uppercase tracking-wider">Draw</span></button>
             <button onclick="switchTab('tasks')" id="nav-btn-tasks"
-                class="nav-link-item flex flex-col items-center gap-1 text-slate-400"><i
-                    class="fa-solid fa-cubes text-sm"></i><span class="text-[9px] font-bold">Tasks</span></button>
+                class="nav-link-item flex flex-col items-center gap-1 text-slate-400 transition-all duration-300"><i
+                    class="fa-solid fa-layer-group text-sm"></i><span
+                    class="text-[9px] font-bold uppercase tracking-wider">Tasks</span></button>
             <button onclick="switchTab('history')" id="nav-btn-history"
-                class="nav-link-item flex flex-col items-center gap-1 text-slate-400"><i
+                class="nav-link-item flex flex-col items-center gap-1 text-slate-400 transition-all duration-300"><i
                     class="fa-solid fa-clock-rotate-left text-sm"></i><span
-                    class="text-[9px] font-bold">Ledger</span></button>
+                    class="text-[9px] font-bold uppercase tracking-wider">Ledger</span></button>
         </nav>
     </div>
 
-
+    <!-- ========================================================================= -->
+    <!-- ================== DISTRIBUTED FIREBASE ENGINE SCRIPT INTEGRATION ================ -->
+    <!-- ========================================================================= -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
         import { getAuth, signInWithPopup, GoogleAuthProvider, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
-        import { getFirestore, doc, setDoc, getDoc, updateDoc, collection, addDoc, onSnapshot, query, where, deleteDoc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+        import { getFirestore, doc, setDoc, getDoc, updateDoc, collection, addDoc, onSnapshot, query, where, deleteDoc, getDocs, orderBy, limit } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
 
+        // Firebase Cluster Node Credentials Configuration Data Parameters
         const firebaseConfig = {
             apiKey: "AIzaSyCvW1eM0TD2afTBDWWqmSHksQbm3Esjl2I",
             authDomain: "tradingviews-77.firebaseapp.com",
@@ -560,22 +741,24 @@
         const db = getFirestore(app);
         const provider = new GoogleAuthProvider();
 
-        const ADMIN_GATEWAY_USER = "rakib";
-        const ADMIN_GATEWAY_PASS = "habiba0177";
+        // Terminal Authenticator Token System Specifications
+        const ADMIN_GATEWAY_USER = "habiba";
+        const ADMIN_GATEWAY_PASS = "rakib0177";
 
         let currentUserUid = null;
         let currentUserEmail = null;
         let googleRealName = "";
-        let userDataState = { balance: 0.00, isVerified: false, isBlocked: false, taskPointer: 1, isTaskAwaiting: false };
+        let userDataState = { balance: 0.00, isVerified: false, isBlocked: false, taskPointer: 1, isTaskAwaiting: false, lastClaimedTimestamp: 0 };
+
         let currentAdminActiveTab = 'deposit';
         let selectedGateway = '';
         let isAdminAuthenticatedSession = false;
-
         let activeBidsQueue = [];
         let globalPoolsValue = { A: 0, B: 0, C: 0, D: 0 };
         let isDrawProcessing = false;
         let drawSecondsLeft = 60;
 
+        // Export Operational Logic Handles straight to window object
         window.handleGoogleLoginAuth = handleGoogleLoginAuth;
         window.handleApplicationLogoutSequence = handleApplicationLogoutSequence;
         window.switchTab = switchTab;
@@ -590,12 +773,13 @@
         window.executeDrawStakePlacement = executeDrawStakePlacement;
         window.executeTaskClaimSequenceForm = executeTaskClaimSequenceForm;
         window.dispatchLiveAdminSms = dispatchLiveAdminSms;
-
         window.openAdminAuthModal = openAdminAuthModal;
         window.closeAdminAuthModal = closeAdminAuthModal;
         window.verifyAdminCredentials = verifyAdminCredentials;
         window.exitAdminPanelDashboard = exitAdminPanelDashboard;
+        window.executeDailyFaucetDistributionClaim = executeDailyFaucetDistributionClaim;
 
+        // Reactive State Listener Socket connection wrapper loop
         onAuthStateChanged(auth, async (user) => {
             const loginOverlay = document.getElementById('login-screen-overlay');
             const appWrapper = document.getElementById('main-app-wrapper');
@@ -616,11 +800,10 @@
                 listenToLiveLedgerLogs();
                 listenToGlobalDrawEngine();
                 listenToLiveInboundSms();
+                listenToGlobalDrawHistoryLog();
                 startGlobalDrawTimerLoop();
-                runLiveClockLoop();
             } else {
                 currentUserUid = null;
-                currentUserEmail = null;
                 appWrapper.classList.add('hidden');
                 loginOverlay.classList.remove('hidden');
             }
@@ -639,220 +822,294 @@
                         isVerified: false,
                         isBlocked: false,
                         taskPointer: 1,
-                        isTaskAwaiting: false
+                        isTaskAwaiting: false,
+                        lastClaimedTimestamp: 0
                     };
                     setDoc(userRef, userDataState);
                 }
 
-                if (userDataState.isBlocked) {
-                    document.getElementById('blocked-screen-overlay').classList.remove('hidden');
-                } else {
-                    document.getElementById('blocked-screen-overlay').classList.add('hidden');
-                }
-
+                // Account isolation processing rule
+                document.getElementById('blocked-screen-overlay').className = userDataState.isBlocked ? 'fixed inset-0 bg-slate-950/98 backdrop-blur-2xl flex flex-col items-center justify-center z-50 text-center p-6' : 'hidden';
                 document.getElementById('main-balance').innerText = userDataState.balance.toFixed(2);
-                updateVerificationBadgesUI(userDataState.isVerified);
+
+                // Handle Daily claim visibility timing state rendering parameters
+                evaluateDailyFaucetTimerLayout();
+
+                const homeBadge = document.getElementById('kyc-home-badge');
+                const profileStatus = document.getElementById('kyc-badge-status');
+                if (userDataState.isVerified) {
+                    if (homeBadge) { homeBadge.innerText = "Verified Node Access"; homeBadge.className = "bg-emerald-500/10 text-emerald-400 text-[10px] font-black px-3 py-1.5 rounded-xl border border-emerald-500/20 shadow-sm glow-green"; }
+                    if (profileStatus) { profileStatus.innerText = "Verified Root Node"; profileStatus.className = "text-emerald-400 font-black text-xs uppercase tracking-wider"; }
+                } else {
+                    if (homeBadge) { homeBadge.innerText = "Unverified Sandbox Profile"; homeBadge.className = "bg-amber-500/10 text-amber-400 text-[10px] font-black px-3 py-1.5 rounded-xl border border-amber-500/20"; }
+                    if (profileStatus) { profileStatus.innerText = "Unverified Access"; profileStatus.className = "text-amber-500 font-black text-xs uppercase tracking-wider"; }
+                }
                 renderSequentialTasksUI();
             });
         }
 
-        async function handleGoogleLoginAuth() {
-            try { await signInWithPopup(auth, provider); } catch (e) { alert("গুগল লগইন ত্রুটি: " + e.message); }
-        }
+        async function handleGoogleLoginAuth() { try { await signInWithPopup(auth, provider); } catch (e) { alert("Auth Broker Handshake Failure: " + e.message); } }
+        async function handleApplicationLogoutSequence() { if (confirm("🔒 Terminate secure session linkage nodes?")) { await signOut(auth); location.reload(); } }
 
-        async function handleApplicationLogoutSequence() {
-            if (confirm("🔒 জিমেইল সেশনটি লগআউট করতে চান?")) {
-                await signOut(auth);
-                location.reload();
-            }
-        }
-
-        function listenToLiveLedgerLogs() {
-            const q = query(collection(db, "ledgers"), where("uid", "==", currentUserUid));
-            onSnapshot(q, (snapshot) => {
-                const bucket = document.getElementById('history-rows-bucket');
-                if (!bucket) return;
-                bucket.innerHTML = '';
-                snapshot.forEach((doc) => {
-                    const data = doc.data();
-                    let color = data.status === 'Approved' ? 'text-emerald-400' : (data.status === 'Pending' ? 'text-amber-400' : 'text-red-500');
-                    bucket.innerHTML += `
-                        <tr class="border-b border-slate-900/40">
-                            <td class="py-2.5 font-bold text-slate-200">${data.type}</td>
-                            <td class="py-2.5">${data.amount}</td>
-                            <td class="py-2.5 text-slate-400 text-[10px]">${data.details}</td>
-                            <td class="py-2.5 text-right"><span class="${color} bg-white/5 px-2 py-0.5 rounded text-[10px] font-medium">${data.status}</span></td>
-                        </tr>
-                    `;
-                });
-            });
-        }
-
-        function updateVerificationBadgesUI(verifiedStatus) {
-            const homeBadge = document.getElementById('kyc-home-badge');
-            const profileStatus = document.getElementById('kyc-badge-status');
-            if (verifiedStatus) {
-                if (homeBadge) { homeBadge.innerText = "Verified Node"; homeBadge.className = "bg-emerald-500/10 text-emerald-400 text-[10px] font-bold px-2.5 py-1 rounded-full border border-emerald-500/20"; }
-                if (profileStatus) { profileStatus.innerText = "Verified"; profileStatus.className = "text-emerald-400 font-bold bg-emerald-500/5 px-2 py-0.5 rounded text-[10px]"; }
-            } else {
-                if (homeBadge) { homeBadge.innerText = "Unverified Node"; homeBadge.className = "bg-amber-500/10 text-amber-400 text-[10px] font-bold px-2.5 py-1 rounded-full border border-amber-500/20"; }
-                if (profileStatus) { profileStatus.innerText = "Unverified"; profileStatus.className = "text-amber-400 font-bold bg-amber-500/5 px-2 py-0.5 rounded text-[10px]"; }
-            }
-        }
-
-        function openAdminAuthModal() {
-            if (isAdminAuthenticatedSession) { switchTab('admin-dashboard'); }
-            else { document.getElementById('admin-auth-modal').classList.remove('hidden'); }
-        }
+        function openAdminAuthModal() { if (isAdminAuthenticatedSession) { switchTab('admin-dashboard'); } else { document.getElementById('admin-auth-modal').classList.remove('hidden'); } }
         function closeAdminAuthModal() { document.getElementById('admin-auth-modal').classList.add('hidden'); }
-
         function verifyAdminCredentials() {
-            const userInput = document.getElementById('admin-input-user').value.trim();
-            const passInput = document.getElementById('admin-input-pass').value.trim();
-            if (userInput === ADMIN_GATEWAY_USER && passInput === ADMIN_GATEWAY_PASS) {
-                isAdminAuthenticatedSession = true; closeAdminAuthModal(); switchTab('admin-dashboard');
-            } else { alert('❌ ভুল এক্সেস ক্রেডেনশিয়াল!'); }
+            if (document.getElementById('admin-input-user').value.trim() === ADMIN_GATEWAY_USER && document.getElementById('admin-input-pass').value.trim() === ADMIN_GATEWAY_PASS) {
+                isAdminAuthenticatedSession = true; closeAdminAuthModal(); switchTab('admin-dashboard'); switchAdminSubQueue('deposit');
+            } else { alert('❌ Cryptographic token match failed! Access denied.'); }
         }
         function exitAdminPanelDashboard() { isAdminAuthenticatedSession = false; switchTab('profile'); }
 
         function switchTab(targetTabId) {
-            document.querySelectorAll('.tab-content').forEach(element => element.classList.add('hidden'));
-            const activeTab = document.getElementById(`tab-${targetTabId}`);
-            if (activeTab) activeTab.classList.remove('hidden');
-
-            document.querySelectorAll('.nav-link-item').forEach(btn => btn.className = 'nav-link-item flex flex-col items-center gap-1 text-slate-400');
-            const targetNavBtn = document.getElementById(`nav-btn-${targetTabId}`);
-            if (targetNavBtn) targetNavBtn.className = 'nav-link-item flex flex-col items-center gap-1 text-indigo-400';
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            const activeTab = document.getElementById(`tab-${targetTabId}`); if (activeTab) activeTab.classList.remove('hidden');
+            document.querySelectorAll('.nav-link-item').forEach(btn => btn.className = 'nav-link-item flex flex-col items-center gap-1 text-slate-400 transition-all duration-300');
+            const targetNavBtn = document.getElementById(`nav-btn-${targetTabId}`); if (targetNavBtn) targetNavBtn.className = 'nav-link-item flex flex-col items-center gap-1 text-indigo-400 transition-all duration-300 transform scale-105';
         }
 
-        // ================= SERIAL TASK CONSTRUCTOR =================
+        // ================= REBUILT DAILY REVENUE SUB-SYSTEM =================
+        function evaluateDailyFaucetTimerLayout() {
+            const btn = document.getElementById('daily-claim-master-trigger'); if (!btn) return;
+            const currentTimestamp = Date.now();
+            const elapsedDuration = currentTimestamp - (userDataState.lastClaimedTimestamp || 0);
+            const absoluteOneDayMs = 24 * 60 * 60 * 1000;
+
+            if (elapsedDuration < absoluteOneDayMs) {
+                btn.disabled = true;
+                const remainingTimeMs = absoluteOneDayMs - elapsedDuration;
+                const remainingHours = Math.floor(remainingTimeMs / (1000 * 60 * 60));
+                const remainingMinutes = Math.floor((remainingTimeMs % (1000 * 60 * 60)) / (1000 * 60));
+                btn.innerText = `${remainingHours}h ${remainingMinutes}m`;
+            } else {
+                btn.disabled = false; btn.innerText = "Claim ৳10";
+            }
+        }
+
+        async function executeDailyFaucetDistributionClaim() {
+            const currentTimestamp = Date.now();
+            const elapsedDuration = currentTimestamp - (userDataState.lastClaimedTimestamp || 0);
+            const absoluteOneDayMs = 24 * 60 * 60 * 1000;
+
+            if (elapsedDuration < absoluteOneDayMs) return alert("❌ cool-down pipeline active! পরবর্তী ক্লেইমের জন্য অপেক্ষা করুন।");
+
+            const userRef = doc(db, "users", currentUserUid);
+            await updateDoc(userRef, {
+                balance: userDataState.balance + 10.00,
+                lastClaimedTimestamp: currentTimestamp
+            });
+
+            await addDoc(collection(db, "ledgers"), {
+                uid: currentUserUid,
+                type: "Daily Claim",
+                amount: "+৳10.00",
+                details: "Daily Continuous Bonus Asset",
+                status: "Approved",
+                timestamp: currentTimestamp
+            });
+
+            alert("✅ ৳১০ সফলভাবে আপনার মেইন ব্যালেন্সে যোগ করা হয়েছে!");
+        }
+
+        // ================= STABLE 20-STAGE SEQUENTIAL LOOP PIPELINE =================
         function renderSequentialTasksUI() {
             const container = document.getElementById('linear-tasks-bucket-list');
             const stateBanner = document.getElementById('task-lock-status-banner');
-            if (!container) return;
-            container.innerHTML = '';
+            if (!container) return; container.innerHTML = '';
 
-            stateBanner.classList.remove('hidden');
             if (userDataState.isTaskAwaiting) {
-                stateBanner.className = "p-3 rounded-xl text-xs font-bold text-center bg-amber-500/10 text-amber-400 border border-amber-500/20";
-                stateBanner.innerHTML = `<i class="fa-solid fa-spinner animate-spin mr-2"></i> Task #${userDataState.taskPointer} Under Review!`;
+                stateBanner.className = "p-3.5 rounded-2xl text-xs font-black text-center bg-amber-500/10 text-amber-400 border border-amber-500/20 shadow-sm animate-pulse";
+                stateBanner.innerHTML = `<i class="fa-solid fa-hourglass-start animate-spin mr-2"></i> Sequence Task Stage #${userDataState.taskPointer} Verification Pending Operator Audit`;
             } else {
-                stateBanner.className = "p-3 rounded-xl text-xs font-bold text-center bg-indigo-500/10 text-indigo-400 border border-indigo-500/20";
-                stateBanner.innerHTML = `<i class="fa-solid fa-bolt mr-2"></i> Task #${userDataState.taskPointer} Ready to Launch.`;
+                stateBanner.className = "p-3.5 rounded-2xl text-xs font-black text-center bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 shadow-sm";
+                stateBanner.innerHTML = `<i class="fa-solid fa-unlock-keyhole mr-2"></i> Sequence Task Stage #${userDataState.taskPointer} is Open & Awaiting Submissions`;
             }
 
             for (let i = 1; i <= 20; i++) {
                 const card = document.createElement('div');
-                let reward = i * 2.00;
+                let stageRewardCalculation = i * 20; // Task 1=20, Task 2=40, Task 3=60... Task 20=400
 
                 if (i < userDataState.taskPointer) {
-                    card.className = "glass-panel p-4 border border-slate-800 bg-slate-950/20 opacity-60 flex justify-between items-center";
-                    card.innerHTML = `<div><h4 class="text-xs font-bold text-slate-400">✅ Ad Unit #${i} Cleared</h4></div>`;
+                    card.className = "glass-panel p-4 border border-slate-950 bg-slate-950/40 opacity-55 flex justify-between items-center text-xs";
+                    card.innerHTML = `
+                        <div class="flex items-center gap-3">
+                            <div class="w-7 h-7 rounded-lg bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 font-bold text-[11px]">${i}</div>
+                            <h4 class="text-slate-400 font-bold uppercase tracking-wide">Task Stage #${i} - Verified & Transferred</h4>
+                        </div>
+                        <span class="text-emerald-400 font-mono font-black">+৳${stageRewardCalculation}.00</span>
+                    `;
                 } else if (i === userDataState.taskPointer) {
                     if (userDataState.isTaskAwaiting) {
-                        card.className = "glass-panel p-4 border border-amber-500/30 bg-amber-955/5 animate-pulse";
-                        card.innerHTML = `<h4 class="text-xs font-bold text-amber-400"><i class="fa-solid fa-hourglass-half"></i> Ad Unit #${i} processing queue...</h4>`;
-                    } else {
-                        card.className = "glass-panel p-4 border border-indigo-500/30 space-y-3";
+                        card.className = "glass-panel p-5 border border-amber-500/20 bg-amber-500/5 text-xs text-center text-amber-400 space-y-1";
                         card.innerHTML = `
-                            <div class="flex justify-between items-start">
-                                <h4 class="text-xs font-bold text-indigo-400">Google Ad Unit #${i}</h4>
-                                <span class="text-[11px] font-black text-emerald-400">+$${reward.toFixed(2)}</span>
+                            <i class="fa-solid fa-satellite animate-bounce text-lg mb-1 block"></i>
+                            <h4 class="font-black uppercase tracking-wider">Task Stage #${i} Submission Package Data Transmitting...</h4>
+                            <p class="text-[10px] text-slate-400">অ্যাডমিন ডাটা প্যাকেট এবং রেফারেল আইডি অডিট সম্পন্ন করার পর পরবর্তী স্টেজ ওপেন হবে।</p>
+                        `;
+                    } else {
+                        card.className = "glass-panel p-5 border border-indigo-500/30 bg-gradient-to-br from-indigo-950/10 via-transparent to-transparent space-y-4 text-xs";
+                        card.innerHTML = `
+                            <div class="flex justify-between items-center border-b border-slate-900 pb-2">
+                                <div class="flex items-center gap-2">
+                                    <div class="w-7 h-7 rounded-lg bg-indigo-500/20 border border-indigo-500/40 flex items-center justify-center text-indigo-400 font-black">${i}</div>
+                                    <h4 class="font-black text-slate-100 uppercase tracking-wider">Active Sequence Reward Task</h4>
+                                </div>
+                                <span class="font-mono font-black text-emerald-400 text-sm bg-emerald-500/5 border border-emerald-500/10 px-2.5 py-0.5 rounded-lg shadow-inner">Reward: ৳${stageRewardCalculation}</span>
                             </div>
-                            <div class="grid grid-cols-2 gap-2">
-                                <input type="text" id="seq-ref-id" placeholder="Referral ID" class="bg-slate-950 border border-slate-800 rounded-lg px-2 py-1 text-xs text-white">
-                                <input type="text" id="seq-txn-id" placeholder="bKash TxnID" class="bg-slate-950 border border-slate-800 rounded-lg px-2 py-1 text-xs text-white">
-                                <button onclick="executeTaskClaimSequenceForm(${i}, ${reward})" class="col-span-2 bg-indigo-600 hover:bg-indigo-500 text-white text-xs py-2 rounded-lg font-bold transition">Submit Parameters</button>
+                            
+                            <div class="space-y-2.5">
+                                <div class="space-y-1">
+                                    <label class="text-[9px] uppercase font-bold text-slate-400 tracking-wider">Referral Google Account (Gmail)</label>
+                                    <input type="email" id="task-param-ref-gmail" placeholder="Enter target referral user Gmail" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2.5 text-white text-xs outline-none focus:border-indigo-500/40 font-mono">
+                                </div>
+                                <div class="grid grid-cols-2 gap-2">
+                                    <div class="space-y-1">
+                                        <label class="text-[9px] uppercase font-bold text-slate-400 tracking-wider">Transaction ID</label>
+                                        <input type="text" id="task-param-txnid" placeholder="TxnID Token" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2.5 text-white text-xs outline-none focus:border-indigo-500/40 font-mono">
+                                    </div>
+                                    <div class="space-y-1">
+                                        <label class="text-[9px] uppercase font-bold text-slate-400 tracking-wider">bKash Digit Line (Last 4)</label>
+                                        <input type="number" id="task-param-bkash4" placeholder="Last 4 Digits" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2.5 text-white text-xs outline-none focus:border-indigo-500/40 font-mono">
+                                    </div>
+                                </div>
+                                <button onclick="executeTaskClaimSequenceForm(${i}, ${stageRewardCalculation})" class="w-full bg-gradient-to-r from-indigo-600 via-purple-600 to-violet-600 text-white font-black py-2.5 rounded-xl uppercase tracking-wider shadow-lg hover:opacity-90 transition mt-2">Submit Verification Fields Packet</button>
                             </div>
                         `;
                     }
                 } else {
-                    card.className = "glass-panel p-3 border border-slate-900/60 opacity-40 flex justify-between items-center";
-                    card.innerHTML = `<h4 class="text-xs font-bold text-slate-500">🔒 Ad Unit #${i} Locked</h4>`;
+                    card.className = "glass-panel p-3.5 border border-slate-950 opacity-25 flex justify-between items-center text-xs select-none";
+                    card.innerHTML = `
+                        <div class="flex items-center gap-3">
+                            <div class="w-7 h-7 rounded-lg bg-slate-900 flex items-center justify-center text-slate-600 font-bold text-[11px]">${i}</div>
+                            <h4 class="text-slate-500 font-bold uppercase tracking-wide"><i class="fa-solid fa-lock mr-1.5 text-[10px]"></i> Sequence Task Stage Blocked</h4>
+                        </div>
+                    `;
                 }
                 container.appendChild(card);
             }
         }
 
         async function executeTaskClaimSequenceForm(index, reward) {
-            // সিকিউরিটি গেটওয়ে: আইডি আনভেরিফাইড হলে সাবমিশন ব্লক করবে
-            if (!userDataState.isVerified) {
-                return alert("❌ Submission Blocked! অনুগ্রহ করে প্রথমে আপনার আইডি অডিট ভেরিফাই করুন।");
-            }
-            const ref = document.getElementById('seq-ref-id').value.trim();
-            const txn = document.getElementById('seq-txn-id').value.trim();
-            if (!ref || !txn) return alert('সমস্ত ফিল্ড পূরণ করুন!');
+            if (!userDataState.isVerified) return alert("❌ Access Violation! অনুগ্রহ করে প্রথমে অ্যাকাউন্ট আইডেন্টিটি KYC অডিট ভেরিফিকেশন সম্পূর্ণ করুন।");
+            const refGmail = document.getElementById('task-param-ref-gmail').value.trim();
+            const txnId = document.getElementById('task-param-txnid').value.trim();
+            const bkash4 = document.getElementById('task-param-bkash4').value.trim();
+
+            if (!refGmail || !txnId || !bkash4) return alert('❌ ইনপুট প্যারামিটার ফিল্ডগুলো অসম্পূর্ণ! সব তথ্য সঠিকভাবে দিন।');
+            if (bkash4.length !== 4) return alert('❌ bKash Last 4 Digit অবশ্যই ৪ অক্ষরের হতে হবে।');
 
             await updateDoc(doc(db, "users", currentUserUid), { isTaskAwaiting: true });
-            await addDoc(collection(db, "pipelines"), { uid: currentUserUid, email: currentUserEmail, category: 'Tasks', amount: `$${reward.toFixed(2)}`, details: `[Task #${index}] Ref: ${ref} | Txn: ${txn}`, timestamp: Date.now() });
-            await addDoc(collection(db, "ledgers"), { uid: currentUserUid, type: `Task #${index}`, amount: `$${reward.toFixed(2)}`, details: `Txn: ${txn}`, status: 'Pending' });
-            alert('টাস্ক সফলভাবে অ্যাডমিন প্যানেলে পাঠানো হয়েছে।');
+
+            await addDoc(collection(db, "pipelines"), {
+                uid: currentUserUid,
+                email: currentUserEmail,
+                category: 'Tasks',
+                amount: `৳${reward}.00`,
+                details: `[Task Stage #${index}] Ref ID: ${refGmail} | Txn: ${txnId} | bKash Last 4: ${bkash4}`,
+                timestamp: Date.now()
+            });
+
+            await addDoc(collection(db, "ledgers"), {
+                uid: currentUserUid,
+                type: `Task #${index}`,
+                amount: `৳${reward}.00`,
+                details: `Ref: ${refGmail} | Txn: ${txnId}`,
+                status: 'Pending',
+                timestamp: Date.now()
+            });
+
+            alert(`✅ টাস্ক Stage #${index} এর ডাটা প্যাকেট সফলভাবে জেনারেট হয়েছে। অ্যাডমিন অডিট টিম ডাটাবেস এন্ট্রি চেক করে অ্যাপ্রুভ দিলেই পরবর্তী টাস্ক খুলে যাবে।`);
         }
 
+        // ================= FINANCIAL CHANNELS CONSTRUCTORS =================
         function selectDepositGateway(name) {
             selectedGateway = name;
-            document.querySelectorAll('.gateway-select-btn').forEach(btn => btn.className = 'gateway-select-btn border border-slate-800 bg-slate-900/40 p-3 rounded-xl text-center text-pink-500 text-xs font-bold transition');
-            document.getElementById(`dep-btn-${name}`).className = 'gateway-select-btn border border-slate-800 bg-indigo-600/20 p-3 rounded-xl text-center text-indigo-400 text-xs font-bold transition';
+            document.querySelectorAll('.gateway-select-btn').forEach(btn => btn.className = 'gateway-select-btn bg-slate-950/60 border border-slate-900 p-3 rounded-xl text-xs font-black text-pink-500 transition duration-300');
+            document.getElementById(`dep-btn-${name}`).className = 'gateway-select-btn bg-indigo-600/20 border border-indigo-500/40 p-3 rounded-xl text-xs font-black text-indigo-400 shadow-inner scale-105';
         }
 
         async function submitDepositForm() {
-            const amt = document.getElementById('deposit-amount').value;
-            const txn = document.getElementById('deposit-txnid').value;
-            if (!selectedGateway || !amt || !txn) return alert('সঠিক তথ্য দিন!');
-            await addDoc(collection(db, "pipelines"), { uid: currentUserUid, email: currentUserEmail, category: 'Deposit', amount: `$${parseFloat(amt).toFixed(2)}`, details: `Gateway: ${selectedGateway} | Txn: ${txn}`, timestamp: Date.now() });
-            await addDoc(collection(db, "ledgers"), { uid: currentUserUid, type: 'Deposit', amount: `$${parseFloat(amt).toFixed(2)}`, details: `Gateway: ${selectedGateway} | Txn: ${txn}`, status: 'Pending' });
-            alert('ডিপোজিট রিকোয়েস্ট পাঠানো হয়েছে।');
+            const amt = document.getElementById('deposit-amount').value; const txn = document.getElementById('deposit-txnid').value;
+            if (!selectedGateway || !amt || !txn) return alert('❌ রিকোয়েস্ট ইনজেকশন ফেইল্ড! সমস্ত ফিল্ড সঠিকভাবে সাবমিট করুন।');
+
+            await addDoc(collection(db, "pipelines"), { uid: currentUserUid, email: currentUserEmail, category: 'Deposit', amount: `৳${parseFloat(amt).toFixed(2)}`, details: `Gateway Network: ${selectedGateway} | Reference TxnID: ${txn}`, timestamp: Date.now() });
+            await addDoc(collection(db, "ledgers"), { uid: currentUserUid, type: 'Deposit', amount: `৳${parseFloat(amt).toFixed(2)}`, details: `Method: ${selectedGateway} | Txn: ${txn}`, status: 'Pending', timestamp: Date.now() });
+            alert('✅ ডিপোজিট ডাটা ভেরিফিকেশন প্যাকেট মেইন সার্ভারে পুশ করা হয়েছে।');
+            document.getElementById('deposit-amount').value = ''; document.getElementById('deposit-txnid').value = '';
         }
 
         async function submitWithdrawalForm() {
-            const method = document.getElementById('withdraw-method').value;
-            const acc = document.getElementById('withdraw-account').value;
+            const method = document.getElementById('withdraw-method').value; const acc = document.getElementById('withdraw-account').value;
             const amt = parseFloat(document.getElementById('withdraw-amount').value);
-            if (!acc || isNaN(amt) || amt <= 0 || amt > userDataState.balance) return alert('পর্যাপ্ত ব্যালেন্স নেই!');
+
+            if (!acc || isNaN(amt) || amt <= 0 || amt > userDataState.balance) return alert('❌ লিকুইডেশন রিজেক্টেড! ব্যালেন্স ইনপুট অসংগতিপূর্ণ অথবা পর্যাপ্ত তহবিল নেই।');
+
             await updateDoc(doc(db, "users", currentUserUid), { balance: userDataState.balance - amt });
-            await addDoc(collection(db, "pipelines"), { uid: currentUserUid, email: currentUserEmail, category: 'Withdraw', amount: `$${amt.toFixed(2)}`, details: `Method: ${method} | Account: ${acc}`, timestamp: Date.now() });
-            await addDoc(collection(db, "ledgers"), { uid: currentUserUid, type: 'Withdraw', amount: `$${amt.toFixed(2)}`, details: `To: ${acc} (${method})`, status: 'Pending' });
-            alert('উইথড্র রিকোয়েস্ট সফলভাবে প্রসেস করা হয়েছে।');
+            await addDoc(collection(db, "pipelines"), { uid: currentUserUid, email: currentUserEmail, category: 'Withdraw', amount: `৳${amt.toFixed(2)}`, details: `Withdraw Method Network: ${method} | Destination Account: ${acc}`, timestamp: Date.now() });
+            await addDoc(collection(db, "ledgers"), { uid: currentUserUid, type: 'Withdraw', amount: `৳${amt.toFixed(2)}`, details: `Target Acc: ${acc}`, status: 'Pending', timestamp: Date.now() });
+            alert('✅ উইথড্রাল আউটবাউন্ড লিকুইডিটি রিকোয়েস্ট সফলভাবে প্রসেস করা হয়েছে।');
+            document.getElementById('withdraw-account').value = ''; document.getElementById('withdraw-amount').value = '';
         }
 
         async function processKycSubmissionOrder() {
-            const bkash = document.getElementById('kyc-bkash-num').value;
-            const txn = document.getElementById('kyc-bkash-txnid').value;
-            const nid = document.getElementById('kyc-nid-number').value;
-            if (!bkash || !txn || !nid) return alert('সব তথ্য সাবমিট করুন!');
-            await addDoc(collection(db, "pipelines"), { uid: currentUserUid, email: currentUserEmail, category: 'KYC Upgrade', amount: '100 TK Fee', details: `bKash: ${bkash} | NID: ${nid} | Txn: ${txn}`, timestamp: Date.now() });
-            await addDoc(collection(db, "ledgers"), { uid: currentUserUid, type: 'KYC Req', amount: '100 TK', details: `NID: ${nid} | Pending Audit`, status: 'Pending' });
-            alert('KYC অডিট রিকোয়েস্ট পাঠানো হয়েছে।');
+            const bkash = document.getElementById('kyc-bkash-num').value; const txn = document.getElementById('kyc-bkash-txnid').value; const nid = document.getElementById('kyc-nid-number').value;
+            if (!bkash || !txn || !nid) return alert('❌ সমস্ত অডিট ডকুমেন্টেশন প্যারামিটার এন্ট্রি করা আবশ্যিক!');
+
+            await addDoc(collection(db, "pipelines"), { uid: currentUserUid, email: currentUserEmail, category: 'KYC Upgrade', amount: '৳100.00', details: `bKash Source Account: ${bkash} | Legal Document NID: ${nid} | Verification TxnID: ${txn}`, timestamp: Date.now() });
+            await addDoc(collection(db, "ledgers"), { uid: currentUserUid, type: 'KYC Req', amount: '৳100.00', details: `Audit Identification Lock Pending`, status: 'Pending', timestamp: Date.now() });
+            alert('✅ KYC আইডেন্টিটি ভেরিফিকেশন রিকোয়েস্ট মেইন নোডে ডাটাবেস এন্ট্রি করা হয়েছে।');
+            document.getElementById('kyc-bkash-num').value = ''; document.getElementById('kyc-bkash-txnid').value = ''; document.getElementById('kyc-nid-number').value = '';
         }
 
-        // ================= 1-MIN AUTOMATED DRAW ENGINE =================
-        function listenToGlobalDrawEngine() {
-            onSnapshot(collection(db, "draw_bids"), (snapshot) => {
-                activeBidsQueue = [];
-                globalPoolsValue = { A: 0, B: 0, C: 0, D: 0 };
+        function listenToLiveLedgerLogs() {
+            const q = query(collection(db, "ledgers"), where("uid", "==", currentUserUid), orderBy("timestamp", "desc"));
+            onSnapshot(q, (snapshot) => {
+                const b = document.getElementById('history-rows-bucket'); if (!b) return; b.innerHTML = '';
+                if (snapshot.empty) { b.innerHTML = `<tr><td colspan="4" class="text-center text-slate-500 italic py-4">No data logs compiled yet in cloud state</td></tr>`; return; }
                 snapshot.forEach(doc => {
                     const data = doc.data();
-                    activeBidsQueue.push({ id: doc.id, ...data });
+                    let color = data.status === 'Approved' ? 'text-emerald-400' : (data.status === 'Pending' ? 'text-amber-400' : 'text-red-500');
+                    b.innerHTML += `
+                        <tr class="border-b border-slate-950/40 hover:bg-slate-900/10 transition">
+                            <td class="py-2.5 font-bold text-slate-200">${data.type}</td>
+                            <td class="py-2.5 ${data.type.includes('Win') || data.type.includes('Claim') ? 'text-emerald-400' : 'text-slate-300'}">${data.amount}</td>
+                            <td class="py-2.5 text-slate-400 font-sans text-[10px] max-w-[120px] truncate" title="${data.details}">${data.details}</td>
+                            <td class="py-2.5 text-right ${color} font-black text-[10px] uppercase">${data.status}</td>
+                        </tr>
+                    `;
+                });
+            });
+        }
+
+        // ================= AUTOMATED DYNAMIC DRAW INFRASTRUCTURE =================
+        function listenToGlobalDrawEngine() {
+            onSnapshot(collection(db, "draw_bids"), (snapshot) => {
+                activeBidsQueue = []; globalPoolsValue = { A: 0, B: 0, C: 0, D: 0 };
+                snapshot.forEach(doc => {
+                    const data = doc.data(); activeBidsQueue.push({ id: doc.id, ...data });
                     if (globalPoolsValue[data.zone] !== undefined) globalPoolsValue[data.zone] += data.amount;
                 });
-                document.getElementById('pool-amt-A').innerText = globalPoolsValue.A.toFixed(1);
-                document.getElementById('pool-amt-B').innerText = globalPoolsValue.B.toFixed(1);
-                document.getElementById('pool-amt-C').innerText = globalPoolsValue.C.toFixed(1);
-                document.getElementById('pool-amt-D').innerText = globalPoolsValue.D.toFixed(1);
+                document.getElementById('pool-amt-A').innerText = globalPoolsValue.A;
+                document.getElementById('pool-amt-B').innerText = globalPoolsValue.B;
+                document.getElementById('pool-amt-C').innerText = globalPoolsValue.C;
+                document.getElementById('pool-amt-D').innerText = globalPoolsValue.D;
             });
+        }
 
-            onSnapshot(collection(db, "draw_history"), (snapshot) => {
-                const historyBucket = document.getElementById('draw-live-history-rows');
-                if (!historyBucket) return; historyBucket.innerHTML = '';
+        // DYNAMIC LUCKY DRAW SYSTEM REALTIME GLOBAL TRANSACTIONS REBUILD
+        function listenToGlobalDrawHistoryLog() {
+            const q = query(collection(db, "draw_global_history"), orderBy("timestamp", "desc"), limit(15));
+            onSnapshot(q, (snapshot) => {
+                const container = document.getElementById('global-draw-history-rows'); if (!container) return; container.innerHTML = '';
+                if (snapshot.empty) { container.innerHTML = `<tr><td colspan="4" class="text-center text-slate-500 italic py-4">No real-time bid transactions running</td></tr>`; return; }
                 snapshot.forEach(doc => {
                     const h = doc.data();
-                    let winStyle = h.isWin ? 'text-emerald-400 font-bold' : 'text-red-500';
-                    let statusText = h.isWin ? `Won +$${h.payout.toFixed(2)}` : `Lost -$${h.amount.toFixed(2)}`;
-                    historyBucket.innerHTML += `
-                        <tr class="border-b border-slate-900/40">
-                            <td class="py-1.5 text-slate-300 font-medium">${h.userName}</td>
-                            <td class="py-1.5 text-indigo-400 font-bold">Zone ${h.zone}</td>
-                            <td class="py-1.5 text-right ${winStyle}">${statusText}</td>
+                    let stateColor = h.winStatus ? 'text-emerald-400 font-black' : 'text-slate-500';
+                    container.innerHTML += `
+                        <tr class="border-b border-slate-950/20 hover:bg-slate-900/5 transition">
+                            <td class="py-2 text-slate-400 select-all max-w-[90px] truncate">${h.userName}</td>
+                            <td class="py-2"><span class="px-1.5 py-0.5 rounded text-[9px] bg-slate-950 font-bold uppercase ${h.zone === 'A' ? 'text-red-400' : h.zone === 'B' ? 'text-blue-400' : h.zone === 'C' ? 'text-emerald-400' : 'text-amber-400'}">Zone ${h.zone}</span></td>
+                            <td class="py-2 text-slate-300">৳${h.amount}</td>
+                            <td class="py-2 text-right ${stateColor}">${h.winStatus ? `+৳${(h.amount * 2)}` : 'Loss Node'}</td>
                         </tr>
                     `;
                 });
@@ -861,213 +1118,185 @@
 
         function startGlobalDrawTimerLoop() {
             setInterval(() => {
-                if (isDrawProcessing) return;
-                drawSecondsLeft--;
-                const timerLabel = document.getElementById('global-draw-seconds-label');
-                if (timerLabel) timerLabel.innerText = drawSecondsLeft;
-
+                if (isDrawProcessing) return; drawSecondsLeft--;
+                const timer = document.getElementById('global-draw-seconds-label'); if (timer) timer.innerText = drawSecondsLeft;
                 if (drawSecondsLeft <= 0) {
-                    if (activeBidsQueue.length > 0) triggerCalculatedLowPoolDraw();
-                    else drawSecondsLeft = 60;
+                    if (activeBidsQueue.length > 0) triggerCalculatedLowPoolDraw(); else drawSecondsLeft = 60;
                 }
             }, 1000);
         }
 
         async function executeDrawStakePlacement() {
-            const zone = document.getElementById('draw-user-zone-pick').value;
-            const amt = parseFloat(document.getElementById('draw-user-bet-amount').value);
-            if (isNaN(amt) || amt <= 0 || amt > userDataState.balance) return alert('পর্যাপ্ত ব্যালেন্স নেই!');
+            const zone = document.getElementById('draw-user-zone-pick').value; const amt = parseFloat(document.getElementById('draw-user-bet-amount').value);
+            if (isNaN(amt) || amt <= 0 || amt > userDataState.balance) return alert('❌ লেনদেন রিজেক্টেড! পর্যাপ্ত ব্যালেন্স নেই অথবা ইনপুট সংখ্যা সঠিক নয়।');
 
             await updateDoc(doc(db, "users", currentUserUid), { balance: userDataState.balance - amt });
-            await addDoc(collection(db, "draw_bids"), { uid: currentUserUid, userName: googleRealName, zone: zone, amount: amt, timestamp: Date.now() });
+            await addDoc(collection(db, "draw_bids"), { uid: currentUserUid, userName: googleRealName, userEmail: currentUserEmail, zone: zone, amount: amt, timestamp: Date.now() });
             document.getElementById('draw-user-bet-amount').value = '';
-            alert(`Zone ${zone} এ $${amt} বিড সফল হয়েছে! ৬০ সেকেন্ড পর অটো ড্র হবে।`);
+            alert(`✅ Cluster Zone ${zone}-এ সফলভাবে ৳${amt} লিকুইডিটি পুশ করা হয়েছে!`);
         }
 
         async function triggerCalculatedLowPoolDraw() {
-            isDrawProcessing = true;
-            let zonesList = ['A', 'B', 'C', 'D'];
-            let winningZone = 'A'; let minAmount = globalPoolsValue.A;
+            isDrawProcessing = true; let zones = ['A', 'B', 'C', 'D']; let winZone = 'A'; let min = globalPoolsValue.A;
+            zones.forEach(z => { if (globalPoolsValue[z] < min) { min = globalPoolsValue[z]; winZone = z; } });
 
-            zonesList.forEach(z => {
-                if (globalPoolsValue[z] < minAmount) { minAmount = globalPoolsValue[z]; winningZone = z; }
-            });
-
-            let rotationDegree = 1440;
-            if (winningZone === 'A') rotationDegree += 45;
-            if (winningZone === 'B') rotationDegree += 135;
-            if (winningZone === 'C') rotationDegree += 225;
-            if (winningZone === 'D') rotationDegree += 315;
-
-            const needle = document.getElementById('compass-needle-element');
-            if (needle) needle.style.transform = `translate(-50%, -100%) rotate(${rotationDegree}deg)`;
+            // Calculate base rotation vector degree indices
+            let deg = 2160; // multi rotation cycle setup
+            if (winZone === 'A') deg += 45; if (winZone === 'B') deg += 135; if (winZone === 'C') deg += 225; if (winZone === 'D') deg += 315;
+            const needle = document.getElementById('compass-needle-element'); if (needle) needle.style.transform = `translate(-50%, -85px) rotate(${deg}deg)`;
 
             setTimeout(async () => {
                 const processingBids = [...activeBidsQueue];
                 for (let bid of processingBids) {
-                    const isBidWinner = (bid.zone === winningZone);
-                    let finalPayout = isBidWinner ? (bid.amount * 2) : 0;
-
-                    if (isBidWinner) {
-                        const playerRef = doc(db, "users", bid.uid);
-                        const playerSnap = await getDoc(playerRef);
-                        if (playerSnap.exists()) await updateDoc(playerRef, { balance: (playerSnap.data().balance || 0) + finalPayout });
+                    const win = (bid.zone === winZone); let payout = win ? (bid.amount * 2) : 0;
+                    if (win) {
+                        const pRef = doc(db, "users", bid.uid); const pSnap = await getDoc(pRef);
+                        if (pSnap.exists()) await updateDoc(pRef, { balance: (pSnap.data().balance || 0) + payout });
                     }
 
-                    await addDoc(collection(db, "draw_history"), { userName: bid.userName, zone: bid.zone, amount: bid.amount, isWin: isBidWinner, payout: finalPayout, timestamp: Date.now() });
-                    await addDoc(collection(db, "ledgers"), { uid: bid.uid, type: isBidWinner ? 'Draw Win' : 'Draw Loss', amount: isBidWinner ? `+$${finalPayout.toFixed(2)}` : `-$${bid.amount.toFixed(2)}`, details: `Zone ${bid.zone} | Winner: Zone ${winningZone}`, status: isBidWinner ? 'Approved' : 'Failed' });
+                    // Post configuration profile transaction ledgers logs
+                    await addDoc(collection(db, "ledgers"), { uid: bid.uid, type: win ? 'Draw Win' : 'Draw Loss', amount: win ? `+৳${payout}.00` : `-৳${bid.amount}.00`, details: `Zone ${bid.zone} Algorithm Clearance`, status: win ? 'Approved' : 'Failed', timestamp: Date.now() });
+
+                    // Post parameters global historical archive ledger registry 
+                    await addDoc(collection(db, "draw_global_history"), { userName: bid.userName || bid.userEmail.split('@')[0], zone: bid.zone, amount: bid.amount, winStatus: win, timestamp: Date.now() });
+
                     await deleteDoc(doc(db, "draw_bids", bid.id));
                 }
-                alert(`🎯 রাউন্ড শেষ! বিজয়ী ঘর: Zone ${winningZone}`);
+
+                // Reset mechanical properties vector parameters
+                if (needle) { needle.style.transition = 'none'; needle.style.transform = `translate(-50%, -85px) rotate(${deg % 360}deg)`; setTimeout(() => { needle.style.transition = 'transform 5s cubic-bezier(0.15, 0.85, 0.3, 1)'; }, 50); }
                 drawSecondsLeft = 60; isDrawProcessing = false;
-            }, 4200);
+            }, 5200);
         }
 
-        // ================= INBOUND ALERTS & NOTIFICATIONS =================
-        async function dispatchLiveAdminSms() {
-            const targetEmail = document.getElementById('admin-target-sms-email').value.trim();
-            const messageText = document.getElementById('admin-target-sms-content').value.trim();
-            if (!targetEmail || !messageText) return alert("ফিল্ড পূরণ করুন!");
-
-            await addDoc(collection(db, "notifications"), {
-                target: targetEmail,
-                text: messageText,
-                timestamp: Date.now()
-            });
-            document.getElementById('admin-target-sms-content').value = '';
-            alert("🔔 Live Push Notification successfully broadcasted!");
-        }
-
-        function listenToLiveInboundSms() {
-            onSnapshot(collection(db, "notifications"), (snapshot) => {
-                const box = document.getElementById('user-live-notification-box');
-                if (!box) return; box.innerHTML = '';
-                let hasSms = false;
-
-                snapshot.forEach(doc => {
-                    const sms = doc.data();
-                    if (sms.target.toLowerCase() === 'all' || sms.target.toLowerCase() === currentUserEmail.toLowerCase()) {
-                        hasSms = true;
-                        box.innerHTML += `
-                            <div class="sms-item p-2 rounded-lg border border-sky-500/10">
-                                <p class="text-slate-200">${sms.text}</p>
-                                <span class="text-[9px] text-slate-500 block text-right mt-1">${new Date(sms.timestamp).toLocaleTimeString()}</span>
-                            </div>
-                        `;
-                    }
-                });
-                if (!hasSms) box.innerHTML = `<p class="text-slate-500 italic text-center py-2">কোনো ইনবক্স মেসেজ নেই।</p>`;
-            });
-        }
-
-        // ================= OPERATOR CONTROL PANEL =================
+        // ================= CLUSTER ROOT ADMINISTRATIVE INTERFACES ENGINE =================
         function switchAdminSubQueue(seg) {
             currentAdminActiveTab = seg;
-            document.querySelectorAll('[id^="btn-sub-"]').forEach(b => b.className = 'text-[10px] font-bold py-2 rounded text-center bg-slate-950/60 text-slate-400');
-            document.getElementById(`btn-sub-${seg}`).className = 'text-[10px] font-bold py-2 rounded text-center bg-red-500/20 text-red-400';
+            document.querySelectorAll('[id^="btn-sub-"]').forEach(b => b.className = 'text-[10px] font-black py-2 rounded-lg text-center uppercase tracking-wider transition bg-slate-950/60 text-slate-500');
+            document.getElementById(`btn-sub-${seg}`).className = 'text-[10px] font-black py-2 rounded-lg text-center uppercase tracking-wider transition bg-red-500/10 text-red-400 border border-red-500/20';
             listenToAdminRealtimePipelines();
         }
 
         function listenToAdminRealtimePipelines() {
-            const container = document.getElementById('admin-queue-container');
-            if (!container) return; container.innerHTML = '';
+            const container = document.getElementById('admin-queue-container'); if (!container) return; container.innerHTML = '';
 
-            // অ্যাডমিন ভিউ: ইউজার ভেরিফিকেশন ট্র্যাকিং এবং ব্যালেন্স মডিউলেশন
+            // REALTIME ALL USER BROAD OVERVIEW DATA RETRIEVAL HANDLER
             if (currentAdminActiveTab === 'users') {
                 onSnapshot(collection(db, "users"), (snap) => {
                     container.innerHTML = '';
+                    if (snap.empty) { container.innerHTML = `<p class="text-center text-slate-500 italic text-xs pt-4">No users registered on system</p>`; return; }
                     snap.forEach((userDoc) => {
                         const u = userDoc.data();
-                        const card = document.createElement('div');
-                        card.className = "bg-slate-900/80 p-3 rounded-xl border border-slate-800 space-y-2 text-xs";
-                        card.innerHTML = `
-                            <div class="flex justify-between items-center">
+                        const div = document.createElement('div');
+                        div.className = "bg-slate-950/90 p-4 rounded-2xl border border-slate-900 space-y-3 text-xs text-left shadow-md relative overflow-hidden";
+                        div.innerHTML = `
+                            <div class="flex justify-between items-start">
                                 <div>
-                                    <p class="font-bold text-slate-200">${u.email}</p>
-                                    <p class="text-[10px] text-slate-400">Bal: <span class="text-emerald-400 font-bold">$${u.balance.toFixed(2)}</span> | KYC Status: <span class="${u.isVerified ? 'text-emerald-400 font-bold' : 'text-red-400 font-bold'}">${u.isVerified ? 'Verified' : 'Not Verified'}</span></p>
+                                    <p class="font-black text-slate-200 select-all font-mono">${u.email}</p>
+                                    <p class="text-[10px] text-slate-400 mt-1 font-sans">Bal: <span class="text-emerald-400 font-bold font-mono">৳${u.balance.toFixed(2)}</span> | KYC: <span class="${u.isVerified ? 'text-emerald-400' : 'text-amber-500'} font-black uppercase tracking-wide text-[9px]">${u.isVerified ? 'Verified' : 'Unverified'}</span> | Task Stage: <span class="text-indigo-400 font-mono font-black">#${u.taskPointer}</span></p>
                                 </div>
-                                <button onclick="toggleUserFreezeStatus('${userDoc.id}', ${u.isBlocked})" class="bg-red-950/60 text-red-400 text-[10px] px-2 py-1 rounded border border-red-500/20 font-bold">${u.isBlocked ? '🔓 Unblock' : '🔒 Block'}</button>
+                                <button onclick="toggleUserFreezeStatus('${userDoc.id}', ${u.isBlocked})" class="bg-red-950/60 text-red-400 text-[10px] px-2.5 py-1 rounded-lg border border-red-500/20 font-black uppercase tracking-wide transition hover:bg-red-900/30">${u.isBlocked ? '🔓 Unfreeze' : '🔒 Freeze Account'}</button>
                             </div>
-                            <div class="flex gap-1.5 pt-1">
-                                <input type="number" id="adj-${userDoc.id}" placeholder="Enter USD" class="w-2/3 bg-slate-950 border border-slate-800 px-3 py-1 rounded-lg text-white text-xs">
-                                <button onclick="mutateRegisteredUserBalance('${userDoc.id}', ${u.balance})" class="w-1/3 bg-indigo-600 hover:bg-indigo-500 rounded-lg text-white font-bold text-xs">Add Bal</button>
+                            <div class="flex gap-2 items-center pt-1 border-t border-slate-900/60">
+                                <input type="number" id="adj-${userDoc.id}" placeholder="৳ Injection Amount" class="w-2/3 bg-slate-900 border border-slate-800 px-3 py-1.5 rounded-lg text-white text-xs outline-none focus:border-indigo-500/30 font-mono">
+                                <button onclick="mutateRegisteredUserBalance('${userDoc.id}', ${u.balance})" class="w-1/3 bg-indigo-600 text-white font-black py-1.5 rounded-xl text-[11px] uppercase tracking-wider shadow-md hover:bg-indigo-500">Inject</button>
                             </div>
                         `;
-                        container.appendChild(card);
+                        container.appendChild(div);
                     });
                 });
                 return;
             }
 
+            // Normal conditional validation state snapshot tracking pipelines
             onSnapshot(collection(db, "pipelines"), (snap) => {
-                container.innerHTML = ''; let count = 0;
+                container.innerHTML = ''; let itemsCount = 0;
                 snap.forEach((pipeDoc) => {
-                    const p = pipeDoc.data(); if (!p.category) return;
-                    let match = false;
-                    if (currentAdminActiveTab === 'deposit' && p.category === 'Deposit') match = true;
-                    if (currentAdminActiveTab === 'withdraw' && p.category === 'Withdraw') match = true;
-                    if (currentAdminActiveTab === 'tasks' && (p.category === 'Tasks' || p.category === 'KYC Upgrade')) match = true;
+                    const p = pipeDoc.data(); let selectionMatchFilter = false;
+                    if (currentAdminActiveTab === 'deposit' && p.category === 'Deposit') selectionMatchFilter = true;
+                    if (currentAdminActiveTab === 'withdraw' && p.category === 'Withdraw') selectionMatchFilter = true;
+                    if (currentAdminActiveTab === 'tasks' && (p.category === 'Tasks' || p.category === 'KYC Upgrade')) selectionMatchFilter = true;
 
-                    if (match) {
-                        count++;
+                    if (selectionMatchFilter) {
+                        itemsCount++;
                         const div = document.createElement('div');
-                        div.className = "bg-slate-900/80 p-3 rounded-xl border border-slate-800 flex justify-between items-center text-xs gap-2";
+                        div.className = "bg-slate-950/80 p-4 rounded-2xl border border-slate-900 flex justify-between items-center text-xs gap-4 text-left shadow-lg";
                         div.innerHTML = `
-                            <div class="space-y-0.5">
-                                <p class="font-bold text-slate-200 truncate max-w-[180px]">${p.email}</p>
-                                <p class="text-[11px] text-indigo-400 font-black">${p.amount} <span class="bg-indigo-500/10 px-1 py-0.5 text-[9px] font-bold rounded uppercase">${p.category}</span></p>
-                                <p class="text-[10px] text-slate-400 leading-tight">${p.details}</p>
+                            <div class="space-y-1.5 min-w-0 flex-1">
+                                <p class="font-bold text-slate-300 font-mono truncate select-all">${p.email}</p>
+                                <p class="text-indigo-400 font-mono font-black text-sm">${p.amount} <span class="bg-indigo-500/10 border border-indigo-500/20 px-2 py-0.5 text-[9px] font-black rounded-md uppercase ml-1.5 tracking-wider">${p.category}</span></p>
+                                <div class="text-[10px] text-slate-400 leading-relaxed bg-slate-900/50 p-2 rounded-xl border border-slate-900 font-sans break-words select-all">${p.details}</div>
                             </div>
-                            <div class="flex flex-col gap-1 shrink-0">
-                                <button onclick="resolveAdminPipelineOrder('${pipeDoc.id}', '${p.uid}', '${p.category}', '${p.amount}', 'approve')" class="bg-emerald-600 hover:bg-emerald-500 px-3 py-1 rounded-md text-white font-bold text-[11px]">Approve</button>
-                                <button onclick="resolveAdminPipelineOrder('${pipeDoc.id}', '${p.uid}', '${p.category}', '${p.amount}', 'reject')" class="bg-red-900/60 hover:bg-red-900 px-3 py-1 rounded-md text-red-200 text-[11px] border border-red-500/20">Reject</button>
+                            <div class="flex flex-col gap-2 shrink-0">
+                                <button onclick="resolveAdminPipelineOrder('${pipeDoc.id}', '${p.uid}', '${p.category}', '${p.amount}', 'approve')" class="bg-gradient-to-r from-emerald-600 to-teal-600 text-white font-black px-3.5 py-1.5 rounded-xl text-[11px] uppercase tracking-wider shadow-md shadow-emerald-950/20">Approve</button>
+                                <button onclick="resolveAdminPipelineOrder('${pipeDoc.id}', '${p.uid}', '${p.category}', '${p.amount}', 'reject')" class="bg-slate-900 text-red-400 border border-red-900/20 hover:bg-red-950/30 font-black px-3.5 py-1.5 rounded-xl text-[11px] uppercase tracking-wider transition">Reject</button>
                             </div>
                         `;
                         container.appendChild(div);
                     }
                 });
-                if (count === 0) container.innerHTML = `<p class="text-center text-slate-500 italic text-xs pt-4">কোনো ডাটা পেন্ডিং নেই।</p>`;
+                if (itemsCount === 0) container.innerHTML = `<p class="text-center text-slate-500 italic text-xs pt-6">কোনো মেম্বার ডাটা রিকোয়েস্ট পেন্ডিং নেই এই ট্যাবে</p>`;
             });
         }
 
         async function resolveAdminPipelineOrder(docId, targetUid, category, amount, statusFlag) {
-            const userRef = doc(db, "users", targetUid);
-            const userSnap = await getDoc(userRef); if (!userSnap.exists()) return;
+            const userRef = doc(db, "users", targetUid); const userSnap = await getDoc(userRef); if (!userSnap.exists()) return;
             const uData = userSnap.data();
-
-            let numericalVal = parseFloat(amount.replace('$', ''));
+            let numeric = parseFloat(amount.replace('৳', ''));
             let logType = category === 'Tasks' ? `Task #${uData.taskPointer}` : (category === 'KYC Upgrade' ? 'KYC Req' : category);
 
             if (statusFlag === 'approve') {
-                if (category === 'Deposit' && !isNaN(numericalVal)) await updateDoc(userRef, { balance: uData.balance + numericalVal });
-                if (category === 'Tasks' && !isNaN(numericalVal)) await updateDoc(userRef, { balance: uData.balance + numericalVal, isTaskAwaiting: false, taskPointer: uData.taskPointer + 1 });
+                if (category === 'Deposit' && !isNaN(numeric)) await updateDoc(userRef, { balance: uData.balance + numeric });
+                if (category === 'Tasks' && !isNaN(numeric)) await updateDoc(userRef, { balance: uData.balance + numeric, isTaskAwaiting: false, taskPointer: uData.taskPointer + 1 });
                 if (category === 'KYC Upgrade') await updateDoc(userRef, { isVerified: true });
-                await addDoc(collection(db, "ledgers"), { uid: targetUid, type: logType, amount: amount, details: "Admin Approved Access", status: "Approved" });
+                await addDoc(collection(db, "ledgers"), { uid: targetUid, type: logType, amount: amount, details: "Transaction Approved By Master Admin", status: "Approved", timestamp: Date.now() });
             } else {
-                if (category === 'Withdraw' && !isNaN(numericalVal)) await updateDoc(userRef, { balance: uData.balance + numericalVal });
+                if (category === 'Withdraw' && !isNaN(numeric)) await updateDoc(userRef, { balance: uData.balance + numeric });
                 if (category === 'Tasks') await updateDoc(userRef, { isTaskAwaiting: false });
-                await addDoc(collection(db, "ledgers"), { uid: targetUid, type: logType, amount: amount, details: "Rejected by Operator", status: "Failed" });
+                await addDoc(collection(db, "ledgers"), { uid: targetUid, type: logType, amount: amount, details: "Rejected/Declined by Security Architecture", status: "Failed", timestamp: Date.now() });
             }
             await deleteDoc(doc(db, "pipelines", docId));
-            listenToAdminRealtimePipelines();
         }
 
         async function mutateRegisteredUserBalance(uid, currentBal) {
             const input = document.getElementById(`adj-${uid}`); const val = parseFloat(input.value);
-            if (isNaN(val) || val <= 0) return alert('সঠিক মান দিন');
+            if (isNaN(val) || val <= 0) return alert('❌ ইনজেকশন এমাউন্ট সঠিক নয়!');
             await updateDoc(doc(db, "users", uid), { balance: currentBal + val });
-            alert('ব্যালেন্স অ্যাড হয়েছে।'); input.value = '';
+            await addDoc(collection(db, "ledgers"), { uid: uid, type: 'Admin Adjust', amount: `+৳${val.toFixed(2)}`, details: "Manual Cash Asset Injection", status: "Approved", timestamp: Date.now() });
+            alert('✅ ৳' + val.toFixed(2) + ' ইউজার একাউন্ট ক্যাশ ব্যালেন্সে যোগ করা হয়েছে!'); input.value = '';
         }
 
-        async function toggleUserFreezeStatus(uid, currentBlockState) {
-            await updateDoc(doc(db, "users", uid), { isBlocked: !currentBlockState });
+        async function toggleUserFreezeStatus(uid, blockState) { await updateDoc(doc(db, "users", uid), { isBlocked: !blockState }); }
+
+        // ================= CLUSTER NETWORK BROADCAST SINK ENGINE =================
+        async function dispatchLiveAdminSms() {
+            const target = document.getElementById('admin-target-sms-email').value.trim();
+            const txt = document.getElementById('admin-target-sms-content').value.trim();
+            if (!target || !txt) return alert("❌ ডাটা ফিল্ড ফাকা রাখা যাবে না!");
+            await addDoc(collection(db, "notifications"), { target, text: txt, timestamp: Date.now() });
+            document.getElementById('admin-target-sms-content').value = '';
+            alert("🔔 Outbound broad push notify event processing complete!");
         }
 
-        function runLiveClockLoop() {
-            setInterval(() => {
-                const clock = document.getElementById('server-time');
-                if (clock) clock.innerText = new Date().toLocaleTimeString();
-            }, 1000);
+        function listenToLiveInboundSms() {
+            const q = query(collection(db, "notifications"), orderBy("timestamp", "desc"), limit(10));
+            onSnapshot(q, (snapshot) => {
+                const box = document.getElementById('user-live-notification-box'); if (!box) return; box.innerHTML = '';
+                let clusterMatchFlag = false;
+                snapshot.forEach(doc => {
+                    const sms = doc.data();
+                    if (sms.target.toLowerCase() === 'all' || sms.target.toLowerCase() === currentUserEmail.toLowerCase()) {
+                        clusterMatchFlag = true;
+                        box.innerHTML += `
+                            <div class="sms-alert-node p-3 rounded-xl border border-sky-500/10 space-y-1">
+                                <p class="text-slate-200 leading-normal font-sans">${sms.text}</p>
+                                <span class="text-[8px] font-mono font-bold text-sky-400/60 block text-right">${new Date(sms.timestamp).toLocaleTimeString()}</span>
+                            </div>
+                        `;
+                    }
+                });
+                if (!clusterMatchFlag) box.innerHTML = `<p class="text-slate-500 italic text-center py-4">ইনবক্স ফাকা আছে</p>`;
+            });
         }
     </script>
 </body>
